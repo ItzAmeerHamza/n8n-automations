@@ -1,0 +1,1154 @@
+{
+  "name": "flyer generation engine",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "6a88b21e-b1d3-45dd-a2b6-28892e1bd409",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        -624,
+        368
+      ],
+      "id": "33d3295c-4ffc-489a-bbd3-82508dbdacf3",
+      "name": "Webhook",
+      "webhookId": "6a88b21e-b1d3-45dd-a2b6-28892e1bd409"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "1e760177-d638-4170-849c-d91590917247",
+              "name": "body.scraperType",
+              "value": "={{ $json.body.scraperType }}",
+              "type": "string"
+            },
+            {
+              "id": "789d43e4-5bf8-4a19-a924-0ae37154c4f2",
+              "name": "body.listingId",
+              "value": "={{ $json.body.listingId }}",
+              "type": "string"
+            },
+            {
+              "id": "89626986-5456-4d2a-be84-7317edf9c767",
+              "name": "body.address",
+              "value": "={{ $json.body.address }}",
+              "type": "string"
+            },
+            {
+              "id": "d4c0838c-e776-4ca8-8f72-ee1dc38eed76",
+              "name": "body.listPrice",
+              "value": "={{ $json.body.listPrice }}",
+              "type": "string"
+            },
+            {
+              "id": "cd15fdf0-30de-461b-b180-83b2899ab408",
+              "name": "body.propSubType",
+              "value": "={{ $json.body.propSubType }}",
+              "type": "string"
+            },
+            {
+              "id": "a0ab92ed-2436-4086-b7f4-82ecb488cb93",
+              "name": "body.beds",
+              "value": "={{ $json.body.beds }}",
+              "type": "string"
+            },
+            {
+              "id": "3d480b5c-8cf3-4b9a-9006-f49b5e33d9d2",
+              "name": "body.baths",
+              "value": "={{ $json.body.baths }}",
+              "type": "string"
+            },
+            {
+              "id": "28fef494-9f38-4031-b907-604a92c0b7b3",
+              "name": "body.sqft",
+              "value": "={{ $json.body.sqft }}",
+              "type": "string"
+            },
+            {
+              "id": "613f3282-fa4a-4528-97e9-49d9c82bfeaa",
+              "name": "body.lotSize",
+              "value": "={{ $json.body.lotSize }}",
+              "type": "string"
+            },
+            {
+              "id": "65acf8cf-df94-43c7-a820-11557f7f886f",
+              "name": "body.levels",
+              "value": "={{ $json.body.levels }}",
+              "type": "string"
+            },
+            {
+              "id": "9b77030f-cbfc-43cd-8460-50bb7aefc275",
+              "name": "body.garage",
+              "value": "={{ $json.body.garage }}",
+              "type": "string"
+            },
+            {
+              "id": "d1749e81-e7f5-4569-a9c2-39e55b0fb420",
+              "name": "body.yearBuilt",
+              "value": "={{ $json.body.yearBuilt }}",
+              "type": "string"
+            },
+            {
+              "id": "1a4ddcd3-bfdd-44a4-8566-78664aeadfec",
+              "name": "body.pricePerSqft",
+              "value": "={{ $json.body.pricePerSqft }}",
+              "type": "string"
+            },
+            {
+              "id": "c3f8b509-cca4-4d0f-9b8a-037ace8376ac",
+              "name": "body.description",
+              "value": "={{ $json.body.description }}",
+              "type": "string"
+            },
+            {
+              "id": "e3cf5be8-e896-46fe-8003-dee32102efad",
+              "name": "body.agentName",
+              "value": "={{ $json.body.agentName }}",
+              "type": "string"
+            },
+            {
+              "id": "83a946d1-2b9d-4204-9dc1-3ea7a3719ad3",
+              "name": "body.agentCellPhone",
+              "value": "={{ $json.body.agentCellPhone }}",
+              "type": "string"
+            },
+            {
+              "id": "b46009c9-357a-4516-8d8b-6a4fe846c1db",
+              "name": "body.agentEmail",
+              "value": "={{ $json.body.agentEmail }}",
+              "type": "string"
+            },
+            {
+              "id": "a32bef20-e910-435a-b089-fa0f51927832",
+              "name": "body.agentWebsite",
+              "value": "={{ $json.body.agentWebsite }}",
+              "type": "string"
+            },
+            {
+              "id": "8dde76c7-b1b5-4f53-a76c-f69308d15beb",
+              "name": "body.agentStateLicense",
+              "value": "={{ $json.body.agentStateLicense }}",
+              "type": "string"
+            },
+            {
+              "id": "50eaa76e-5f39-4898-9912-7ffcad6334bb",
+              "name": "body.agentOfficeAddress",
+              "value": "={{ $json.body.agentOfficeAddress }}",
+              "type": "string"
+            },
+            {
+              "id": "8bad9ff9-5dcd-448d-8ae6-0ab622f4d3ac",
+              "name": "body.imageBase64",
+              "value": "={{ $json.body.imageBase64 }}",
+              "type": "string"
+            },
+            {
+              "id": "34600a34-0540-4b0c-84c8-390f8ee8f254",
+              "name": "body.receiverEmail",
+              "value": "={{ $json.body.receiverEmail }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -400,
+        368
+      ],
+      "id": "c3a94fd9-5ff2-4b1e-9164-79154a300c14",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "2a910d42-87ef-4eee-a5b6-3e057997eca6",
+              "leftValue": "={{ $json.body.scraperType }}",
+              "rightValue": "matrix_mls_full_property_scraper",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        -176,
+        368
+      ],
+      "id": "fa33ddd5-a243-4288-b1e5-673c9a8b90a8",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "6d02fa4c-4074-47d2-b622-041c8a954788",
+              "name": "flyerUrl",
+              "value": "={{ $json.flyerUrl_v1 }}",
+              "type": "string"
+            },
+            {
+              "id": "b219b2a3-68e4-4124-9f4c-1970e3da4a5a",
+              "name": "listingId",
+              "value": "={{ $json.listingId }}",
+              "type": "string"
+            },
+            {
+              "id": "a4dedce0-1ceb-414b-8e8f-06d7d4e1a72b",
+              "name": "address",
+              "value": "={{ $('Edit Fields').item.json.body.address }}",
+              "type": "string"
+            },
+            {
+              "id": "abfd9663-4fdd-44ba-8235-97f0b12cbc1f",
+              "name": "agentName",
+              "value": "={{ $('Edit Fields').item.json.body.agentName }}",
+              "type": "string"
+            },
+            {
+              "id": "5902ebb4-5d3e-4973-970a-0b49e9c56ba0",
+              "name": "agentEmail",
+              "value": "={{ $('Edit Fields').item.json.body.agentEmail }}",
+              "type": "string"
+            },
+            {
+              "id": "d5863220-a9e7-4ee4-8c9c-74b44ac6f692",
+              "name": "receiverEmail",
+              "value": "={{ $('Webhook').item.json.body.receiverEmail }}",
+              "type": "string"
+            },
+            {
+              "id": "16727ee0-fd3c-4e4a-a4a0-20b7fffc0a30",
+              "name": "flyerUrl2",
+              "value": "={{ $json.flyerUrl_v2 }}",
+              "type": "string"
+            },
+            {
+              "id": "58936b3b-f83a-44eb-8913-8dd51583adce",
+              "name": "flyerUrl3",
+              "value": "={{ $json.flyerUrl_v3 }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1168,
+        272
+      ],
+      "id": "12f839b0-514c-4c0e-9188-32a7224ac9ae",
+      "name": "Edit Fields2"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "331bdadf-ae80-4b7d-95e5-abd66e7d18cc",
+              "leftValue": "={{ $json.agentEmail }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        1392,
+        272
+      ],
+      "id": "b76db450-9c49-4cab-8db7-5561d37dcd63",
+      "name": "If1"
+    },
+    {
+      "parameters": {
+        "errorMessage": "Missing Email"
+      },
+      "type": "n8n-nodes-base.stopAndError",
+      "typeVersion": 1,
+      "position": [
+        1616,
+        368
+      ],
+      "id": "b813a5a8-0de1-49d8-b3c7-d04f5e0af603",
+      "name": "Stop and Error"
+    },
+    {
+      "parameters": {
+        "sendHTML": true,
+        "subject": "={{ $json.subject }}",
+        "htmlContent": "={{ $json.htmlEmail }}",
+        "sender": "={{ $json.receiverEmail }}",
+        "receipients": "={{ $json.agentEmail }}",
+        "additionalFields": {},
+        "requestOptions": {}
+      },
+      "type": "n8n-nodes-base.sendInBlue",
+      "typeVersion": 1,
+      "position": [
+        1840,
+        176
+      ],
+      "id": "b4feead3-ccf7-4065-86b9-8fef3ad2795f",
+      "name": "Send a transactional email",
+      "credentials": {
+        "sendInBlueApi": {
+          "id": "sTSg0kU6aaTXUlys",
+          "name": "Brevo account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1BouoQwmq1R-69ESpthJn7wMOm0sPLpMwb5qTtKwlLUU",
+          "mode": "list",
+          "cachedResultName": "OPEN HOUSE RATE CHARTS TO USE - MASTER *****",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1BouoQwmq1R-69ESpthJn7wMOm0sPLpMwb5qTtKwlLUU/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 955119127,
+          "mode": "list",
+          "cachedResultName": "FHA 3.5% DOWN ",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1BouoQwmq1R-69ESpthJn7wMOm0sPLpMwb5qTtKwlLUU/edit#gid=955119127"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        48,
+        -208
+      ],
+      "id": "c0c90637-5d82-4d04-b57c-fe734e7551a2",
+      "name": "Get 3.5 rates",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "8hZazsNy4l5NVt6y",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1BouoQwmq1R-69ESpthJn7wMOm0sPLpMwb5qTtKwlLUU",
+          "mode": "list",
+          "cachedResultName": "OPEN HOUSE RATE CHARTS TO USE - MASTER *****",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1BouoQwmq1R-69ESpthJn7wMOm0sPLpMwb5qTtKwlLUU/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1491796745,
+          "mode": "list",
+          "cachedResultName": "CONVENTIONAL 10% DOWN ",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1BouoQwmq1R-69ESpthJn7wMOm0sPLpMwb5qTtKwlLUU/edit#gid=1491796745"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        48,
+        -16
+      ],
+      "id": "f5ec12a4-713c-4eca-9880-ac5fdab5577b",
+      "name": "Get 10% rates",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "8hZazsNy4l5NVt6y",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1BouoQwmq1R-69ESpthJn7wMOm0sPLpMwb5qTtKwlLUU",
+          "mode": "list",
+          "cachedResultName": "OPEN HOUSE RATE CHARTS TO USE - MASTER *****",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1BouoQwmq1R-69ESpthJn7wMOm0sPLpMwb5qTtKwlLUU/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1663143769,
+          "mode": "list",
+          "cachedResultName": "CONVENTIONAL 20% DOWN",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1BouoQwmq1R-69ESpthJn7wMOm0sPLpMwb5qTtKwlLUU/edit#gid=1663143769"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        48,
+        176
+      ],
+      "id": "91d26e8b-a160-40d9-90eb-0304d9b8b2a7",
+      "name": "Get 20% rates",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "8hZazsNy4l5NVt6y",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// 1. Listing price\nconst rawListingPrice = $('If').first().json.body.listPrice;\n\nconst priceParts = rawListingPrice.split(/[\\/-]/);\nconst cleanListingPrice = parseInt(\n  priceParts[priceParts.length - 1].replace(/[$,]/g, '')\n);\n\n// 2. Helper functions\nconst parseMoney = (val) => parseInt(val.replace(/[$,]/g, ''));\nconst parsePercent = (val) => parseFloat(val.replace('%', '')) / 100;\n\n// 3. Get and normalize rows\nconst rows = $input.all().map(item => {\n  const r = item.json;\n\n  return {\n    row_number: r.row_number,\n    \"Purchase Price\": parseMoney(r[\"Purchase Price\"]),\n    \"Down Payment\": parsePercent(r[\"Down Payment\"]),\n    \"Rate\": r[\"Rate\"],\n    \"Payment \": r[\"Payment \"],\n    \"Points\": parseFloat(r[\"Points\"] || 0)\n  };\n});\n\n// 4. Filter + pick best match\nconst match = rows\n  .filter(r => r[\"Purchase Price\"] <= cleanListingPrice)\n  .sort((a, b) => b[\"Purchase Price\"] - a[\"Purchase Price\"])[0];\n\n// 5. Return\nif (match) {\n  return [{ json: { ...match, category: \"fha_35\" } }];\n} else {\n  return [{ json: {\n    row_number: 0, \"Purchase Price\": 0, \"Down Payment\": 0.035,\n    \"Rate\": \"N/A\", \"Payment \": \"$0\", \"Points\": 0, category: \"fha_35\"\n  }}];\n}"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        272,
+        -208
+      ],
+      "id": "c8fad46b-6c20-4450-a4c1-60a2cafe634a",
+      "name": "3.5 rates"
+    },
+    {
+      "parameters": {
+        "jsCode": "// 1. Listing price\nconst rawListingPrice = $('If').first().json.body.listPrice;\n\nconst priceParts = rawListingPrice.split(/[\\/-]/);\nconst cleanListingPrice = parseInt(\n  priceParts[priceParts.length - 1].replace(/[$,]/g, '')\n);\n\n// 2. Helper functions\nconst parseMoney = (val) => parseInt(val.replace(/[$,]/g, ''));\nconst parsePercent = (val) => parseFloat(val.replace('%', '')) / 100;\n\n// 3. Get and normalize rows\nconst rows = $input.all().map(item => {\n  const r = item.json;\n\n  return {\n    row_number: r.row_number,\n    \"Purchase Price\": parseMoney(r[\"Purchase Price\"]),\n    \"Down Payment\": parsePercent(r[\"Down Payment\"]),\n    \"Rate\": r[\"Rate\"],\n    \"Payment \": r[\"Payment \"],\n    \"Points\": parseFloat(r[\"Points\"] || 0)\n  };\n});\n\n// 4. Filter + pick best match\nconst match = rows\n  .filter(r => r[\"Purchase Price\"] <= cleanListingPrice)\n  .sort((a, b) => b[\"Purchase Price\"] - a[\"Purchase Price\"])[0];\n\n// 5. Return\nif (match) {\n  return [{ json: { ...match, category: \"conv_10\" } }];\n} else {\n  return [{ json: {\n    row_number: 0, \"Purchase Price\": 0, \"Down Payment\": 0.1,\n    \"Rate\": \"N/A\", \"Payment \": \"$0\", \"Points\": 0, category: \"conv_10\"\n  }}];\n}"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        272,
+        -16
+      ],
+      "id": "7e3db1c4-7c37-4eeb-9dac-8f0ab5b4e5bf",
+      "name": "10% rates"
+    },
+    {
+      "parameters": {
+        "jsCode": "// 1. Listing price\nconst rawListingPrice = $('If').first().json.body.listPrice;\n\nconst priceParts = rawListingPrice.split(/[\\/-]/);\nconst cleanListingPrice = parseInt(\n  priceParts[priceParts.length - 1].replace(/[$,]/g, '')\n);\n\n// 2. Helper functions\nconst parseMoney = (val) => parseInt(val.replace(/[$,]/g, ''));\nconst parsePercent = (val) => parseFloat(val.replace('%', '')) / 100;\n\n// 3. Get and normalize rows\nconst rows = $input.all().map(item => {\n  const r = item.json;\n\n  return {\n    row_number: r.row_number,\n    \"Purchase Price\": parseMoney(r[\"Purchase Price\"]),\n    \"Down Payment\": parsePercent(r[\"Down Payment\"]),\n    \"Rate\": r[\"Rate\"],\n    \"Payment \": r[\"Payment \"],\n    \"Points\": parseFloat(r[\"Points\"] || 0)\n  };\n});\n\n// 4. Filter + pick best match\nconst match = rows\n  .filter(r => r[\"Purchase Price\"] <= cleanListingPrice)\n  .sort((a, b) => b[\"Purchase Price\"] - a[\"Purchase Price\"])[0];\n\n// 5. Return\nif (match) {\n  return [{ json: { ...match, category: \"conv_20\" } }];\n} else {\n  return [{ json: {\n    row_number: 0, \"Purchase Price\": 0, \"Down Payment\": 0.2,\n    \"Rate\": \"N/A\", \"Payment \": \"$0\", \"Points\": 0, category: \"conv_20\"\n  }}];\n}"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        272,
+        176
+      ],
+      "id": "c21e0937-de3c-44f3-97b4-41d490029a0c",
+      "name": "20% rates"
+    },
+    {
+      "parameters": {
+        "numberInputs": 6
+      },
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        496,
+        208
+      ],
+      "id": "7610ec93-7146-4017-acf1-53e9f9dc5824",
+      "name": "Merge"
+    },
+    {
+      "parameters": {
+        "jsCode": "// 1. Get the original Scraper/Property data from your 'If' node\nconst propertyData = $('If').first().json.body;\n\n// 2. Get all 6 results from the Merge Node\nconst financialResults = $input.all();\n\n// 3. Single lookup function by category\nconst get = (cat) => financialResults.find(i => i.json.category === cat)?.json || {};\n\nconst scenario35  = get(\"fha_35\");\nconst scenario10  = get(\"conv_10\");\nconst scenario20  = get(\"conv_20\");\nconst jumboConv20 = get(\"jumbo_conv_20\");\nconst jumboConv25 = get(\"jumbo_conv_25\");\nconst jumboBank20 = get(\"jumbo_bank_20\");\n\n// 4. Construct the final JSON payload\nconst finalPayload = {\n  ...propertyData,\n  \"financials\": {\n    \"low_down_3_5\": {\n      \"purchasePrice\":  scenario35[\"Purchase Price\"],\n      \"downPaymentPct\": \"3.5%\",\n      \"interestRate\":   scenario35[\"Rate\"],\n      \"monthlyPayment\": scenario35[\"Payment \"],\n      \"points\":         scenario35[\"Points\"]\n    },\n    \"mid_down_10\": {\n      \"purchasePrice\":  scenario10[\"Purchase Price\"],\n      \"downPaymentPct\": \"10%\",\n      \"interestRate\":   scenario10[\"Rate\"],\n      \"monthlyPayment\": scenario10[\"Payment \"],\n      \"points\":         scenario10[\"Points\"]\n    },\n    \"high_down_20\": {\n      \"purchasePrice\":  scenario20[\"Purchase Price\"],\n      \"downPaymentPct\": \"20%\",\n      \"interestRate\":   scenario20[\"Rate\"],\n      \"monthlyPayment\": scenario20[\"Payment \"],\n      \"points\":         scenario20[\"Points\"]\n    },\n    \"jumbo_conventional_20\": {\n      \"purchasePrice\":  jumboConv20[\"Purchase Price\"],\n      \"downPaymentPct\": \"20%\",\n      \"interestRate\":   jumboConv20[\"Rate\"],\n      \"monthlyPayment\": jumboConv20[\"Payment \"],\n      \"points\":         jumboConv20[\"Points\"]\n    },\n    \"jumbo_conventional_25\": {\n      \"purchasePrice\":  jumboConv25[\"Purchase Price\"],\n      \"downPaymentPct\": \"25%\",\n      \"interestRate\":   jumboConv25[\"Rate\"],\n      \"monthlyPayment\": jumboConv25[\"Payment \"],\n      \"points\":         jumboConv25[\"Points\"]\n    },\n    \"jumbo_bank_statement_20\": {\n      \"purchasePrice\":  jumboBank20[\"Purchase Price\"],\n      \"downPaymentPct\": \"20%\",\n      \"interestRate\":   jumboBank20[\"Rate\"],\n      \"monthlyPayment\": jumboBank20[\"Payment \"],\n      \"points\":         jumboBank20[\"Points\"]\n    }\n  }\n};\n\nreturn [{ json: finalPayload }];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        720,
+        272
+      ],
+      "id": "1abccd4e-4744-434b-b48a-d1621470aa32",
+      "name": "Code in JavaScript"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://0.0.0.0/api/v1/flyers",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "x-api-key",
+              "value": "Nkr9f#]N]_JjlQkZ!@#EWQA"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"listing\": {\n      \"listingId\": \"{{ $json.listingId }}\",\n  \"address\": \"{{ $json.address }}\",\n  \"listPrice\": \"{{ $json.listPrice }}\",\n  \"propSubType\": \"{{ $json.propSubType }}\",\n  \"beds\": \"{{ $json.beds }}\",\n  \"baths\": \"{{ $json.baths }}\",\n  \"sqft\": \"{{ $json.sqft }}\",\n  \"lotSize\": \"{{ $json.lotSize }}\",\n  \"levels\": \"{{ $json.levels }}\",\n  \"garage\": \"{{ $json.garage }}\",\n  \"yearBuilt\": \"{{ $json.yearBuilt }}\",\n  \"pricePerSqft\": \"{{ $json.pricePerSqft }}\",\n  \"description\": \"{{ $json.description }}\",\n  \"agentName\": \"{{ $json.agentName }}\",\n  \"agentCellPhone\": \"{{ $json.agentCellPhone }}\",\n  \"agentEmail\": \"{{ $json.agentEmail }}\",\n  \"agentWebsite\": \"{{ $json.agentWebsite }}\",\n  \"agentStateLicense\": \"{{ $json.agentStateLicense }}\",\n  \"agentOfficeAddress\": \"{{ $json.agentOfficeAddress }}\",\n  \"imageBase64\": \"{{ $json.imageBase64 }}\",\n  \"financials\": {\n    \"low_down_3_5\": {\n      \"purchasePrice\": \"{{ $json.financials.low_down_3_5.purchasePrice }}\",\n      \"downPaymentPct\": \"{{ $json.financials.low_down_3_5.downPaymentPct }}\",\n      \"interestRate\": \"{{ $json.financials.low_down_3_5.interestRate }}\",\n      \"monthlyPayment\": \"{{ $json.financials.low_down_3_5.monthlyPayment }}\",\n      \"points\": \"{{ $json.financials.low_down_3_5.points }}\"\n  },\n\"mid_down_10\": {\n      \"purchasePrice\": \"{{ $json.financials.mid_down_10.purchasePrice }}\",\n      \"downPaymentPct\": \"{{ $json.financials.mid_down_10.downPaymentPct }}\",\n      \"interestRate\": \"{{ $json.financials.mid_down_10.interestRate }}\",\n      \"monthlyPayment\": \"{{ $json.financials.mid_down_10.monthlyPayment }}\",\n      \"points\": \"{{ $json.financials.mid_down_10.points }}\"\n  },\n\"high_down_20\": {\n    \"purchasePrice\": \"{{ $json.financials.high_down_20.purchasePrice }}\",\n    \"downPaymentPct\": \"{{ $json.financials.high_down_20.downPaymentPct }}\",\n    \"interestRate\": \"{{ $json.financials.high_down_20.interestRate }}\",\n    \"monthlyPayment\": \"{{ $json.financials.high_down_20.monthlyPayment }}\",\n    \"points\": \"{{ $json.financials.high_down_20.points }}\"\n  },\n\"jumbo_conventional_20\": {\n    \"purchasePrice\": \"{{ $json.financials.jumbo_conventional_20.purchasePrice }}\",\n    \"downPaymentPct\": \"{{ $json.financials.jumbo_conventional_20.downPaymentPct }}\",\n    \"interestRate\": \"{{ $json.financials.jumbo_conventional_20.interestRate }}\",\n    \"monthlyPayment\": \"{{ $json.financials.jumbo_conventional_20.monthlyPayment }}\",\n    \"points\": \"{{ $json.financials.jumbo_conventional_20.points }}\"\n  },\n\"jumbo_conventional_25\": {\n    \"purchasePrice\": \"{{ $json.financials.jumbo_conventional_25.purchasePrice }}\",\n    \"downPaymentPct\": \"{{ $json.financials.jumbo_conventional_25.downPaymentPct }}\",\n    \"interestRate\": \"{{ $json.financials.jumbo_conventional_25.interestRate }}\",\n    \"monthlyPayment\": \"{{ $json.financials.jumbo_conventional_25.monthlyPayment }}\",\n    \"points\": \"{{ $json.financials.jumbo_conventional_25.points }}\"\n  },\n\"jumbo_bank_20\": {\n    \"purchasePrice\": \"{{ $json.financials.jumbo_bank_statement_20.purchasePrice }}\",\n    \"downPaymentPct\": \"{{ $json.financials.jumbo_bank_statement_20.downPaymentPct }}\",\n    \"interestRate\": \"{{ $json.financials.jumbo_bank_statement_20.interestRate }}\",\n    \"monthlyPayment\": \"{{ $json.financials.jumbo_bank_statement_20.monthlyPayment }}\",\n    \"points\": \"{{ $json.financials.jumbo_bank_statement_20.points }}\"\n  }\n}\n  }\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        944,
+        272
+      ],
+      "id": "9c9b77b8-a7fe-42b1-97aa-9bf8f7af933c",
+      "name": "Generate Flyer"
+    },
+    {
+      "parameters": {
+        "jsCode": "// 1. Capture incoming data\nconst inputData = $input.first().json;\nconst incomingEmail = inputData.receiverEmail || \"\"; \nconst incomingPrefix = incomingEmail.split('@')[0].toLowerCase();\n\n\nconst senders = [\n  {\n    email: \"inbox@example.com\",\n    firstName: \"Crystal\",\n    signature: `\n     <table style=\"font-family: Arial, sans-serif; font-size: 14px; color: rgb(51, 51, 51); width: 100%;\" width=\"100%\">\n        <tbody valign=\"middle\">\n                <tr valign=\"inherit\">\n                        <td colspan=\"1\" rowspan=\"1\" style=\"vertical-align: top; padding-right: 10px;\" valign=\"top\">\n\n                                <p style=\"line-height: 1.5;padding-left: 0px!important;\" class=\"custom-newline\"><img style=\"height: auto; width: 85px; border-radius: 50%; display: block; clear: both;\" src=\"https://example.com/avatar.png\" alt=\"Agent\" width=\"85\" title=\"Agent\"></p>\n                        </td>\n                        <td colspan=\"1\" rowspan=\"1\" style=\"vertical-align: top; padding-right: 15px; border-left: 2px solid #004080; padding-left: 15px;\" valign=\"top\">\n\n                                <p style=\"line-height: 1.5;padding-left: 0px!important;margin: 0;font-weight: bold;font-size: 16px;color: #004080;\" class=\"custom-newline\"><strong>Agent</strong></p>\n\n                                <p style=\"line-height: 1.5;padding-left: 0px!important;margin: 0;\" class=\"custom-newline\">Marketing Associate</p>\n\n                                <p style=\"line-height: 1.5;padding-left: 0px!important;margin: 0;\" class=\"custom-newline\">American RE Group Mortage</p>\n\n                                <p style=\"line-height: 1.5;padding-left: 0px!important;margin: 6px 0 0 0;\" class=\"custom-newline\">E:&nbsp;<a target=\"_blank\" rel=\"noopener noreferrer nofollow\" href=\"mailto:inbox@example.com\">inbox@example.com</a></p>\n\n                                <p style=\"line-height: 1.5;padding-left: 0px!important;margin: 0;\" class=\"custom-newline\">P: 888.900.5388 ext. 130</p>\n\n                                <p style=\"line-height: 1.5;padding-left: 0px!important;margin: 0;\" class=\"custom-newline\">4929 Wilshire Blvd, 7th Floor\n                                        <br>Los Angeles, CA 90010</p>\n\n                                <p style=\"line-height: 1.5;padding-left: 0px!important;margin: 0;\" class=\"custom-newline\">Company NMLS #1524674</p>\n                        </td>\n                        <td colspan=\"1\" rowspan=\"1\" style=\"vertical-align: middle; padding-left: 15px; text-align: center;\" valign=\"middle\" align=\"center\">\n\n                                <p style=\"line-height: 1.5;padding-left: 0px!important;\" class=\"custom-newline\"><img style=\"height: auto; width: auto; display: block; border-width: medium; border-style: none; border-color: currentcolor; border-image: initial; max-height: 80px; clear: both;\" src=\"https://example.com/avatar.png\" alt=\"AREG Logo\" title=\"AREG Logo\"></p>\n                        </td>\n                </tr>\n        </tbody>\n</table>\n    `,\n  },\n  {\n    email: \"inbox@example.com\",\n    firstName: \"Evelyn\",\n    signature: `\n      <table style=\"font-family: Arial, sans-serif; font-size: 14px; color: rgb(51, 51, 51); width: 100%;\" width=\"100%\">\n        <tbody valign=\"middle\">\n                <tr valign=\"inherit\">\n                        <td colspan=\"1\" rowspan=\"1\" style=\"vertical-align: top; padding-right: 10px;\" valign=\"top\">\n\n                                <p style=\"line-height: 1.5;padding-left: 0px!important;\" class=\"custom-newline\"><img style=\"height: auto; width: 85px; border-radius: 50%; display: block; clear: both;\" src=\"https://example.com/avatar.png\" alt=\"Agent\" width=\"85\" title=\"Agent\"></p>\n                        </td>\n                        <td colspan=\"1\" rowspan=\"1\" style=\"vertical-align: top; padding-right: 15px; border-left: 2px solid #004080; padding-left: 15px;\" valign=\"top\">\n\n                                <p style=\"line-height: 1.5;padding-left: 0px!important;margin: 0;font-weight: bold;font-size: 16px;color: #004080;\" class=\"custom-newline\"><strong><span style=\"font-size: 16px; font-family: Arial, sans-serif; color: rgb(0, 64, 128);\">Evelyn Losquadro</span></strong></p>\n\n                                <p style=\"line-height: 1.5;padding-left: 0px!important;margin: 0;\" class=\"custom-newline\"><span style=\"font-size: 15px; font-family: Arial, sans-serif; color: rgb(0, 0, 0);\">Marketing Associate</span></p>\n\n                                <p style=\"line-height: 1.5;padding-left: 0px!important;margin: 0;\" class=\"custom-newline\">American RE Group Mortgage</p>\n\n                                <p style=\"line-height: 1.5;padding-left: 0px!important;margin: 6px 0 0 0;\" class=\"custom-newline\">E:&nbsp;<a target=\"_blank\" rel=\"noopener noreferrer nofollow\" href=\"mailto:inbox@example.com\">inbox@example.com</a></p>\n\n                                <p style=\"line-height: 1.5;padding-left: 0px!important;margin: 0;\" class=\"custom-newline\">P: 888.900.5388 ext. 130</p>\n\n                                <p style=\"line-height: 1.5;padding-left: 0px!important;margin: 0;\" class=\"custom-newline\">4929 Wilshire Blvd, 7th Floor\n                                        <br>Los Angeles, CA 90010</p>\n\n                                <p style=\"line-height: 1.5;padding-left: 0px!important;margin: 0;\" class=\"custom-newline\">Company NMLS #1524674</p>\n                        </td>\n                        <td colspan=\"1\" rowspan=\"1\" style=\"vertical-align: middle; padding-left: 15px; text-align: center;\" valign=\"middle\" align=\"center\">\n\n                                <p style=\"line-height: 1.5;padding-left: 0px!important;\" class=\"custom-newline\"><img style=\"height: auto; width: auto; display: block; border-width: medium; border-style: none; border-color: currentcolor; border-image: initial; max-height: 80px; clear: both;\" src=\"https://example.com/avatar.png\" alt=\"AREG Logo\" title=\"AREG Logo\"></p>\n                        </td>\n                </tr>\n        </tbody>\n</table>\n    `,\n  },\n  {\n    email: \"inbox@example.com\",\n    firstName: \"Yana\",\n    signature: `\n      <table style=\"font-family: Arial, sans-serif; font-size: 14px; color: rgb(51, 51, 51); width: 100%;\" width=\"100%\">\n        <tbody valign=\"middle\">\n                <tr valign=\"inherit\">\n                        <td colspan=\"1\" rowspan=\"1\" style=\"vertical-align: top; padding-right: 10px;\" valign=\"top\">\n\n                                <p style=\"line-height: 1.5;padding-left: 0px!important;\" class=\"custom-newline\"><img style=\"height: auto; width: 85px; border-radius: 50%; display: block; clear: both;\" src=\"https://example.com/avatar.png\" alt=\"Agent\" width=\"85\" title=\"Agent\"></p>\n                        </td>\n                        <td colspan=\"1\" rowspan=\"1\" style=\"vertical-align: top; padding-right: 15px; border-left: 2px solid #004080; padding-left: 15px;\" valign=\"top\">\n\n                                <p style=\"line-height: 1.5;padding-left: 0px!important;margin: 0;font-weight: bold;font-size: 16px;color: #004080;\" class=\"custom-newline\"><strong><span style=\"font-size: 16px; font-family: Arial, sans-serif; color: rgb(0, 64, 128);\">Yana Driss</span></strong></p>\n\n                                <p style=\"line-height: 1.5;padding-left: 0px!important;margin: 0;\" class=\"custom-newline\"><span style=\"font-size: 15px; font-family: Arial, sans-serif; color: rgb(0, 0, 0);\">Marketing Associate</span></p>\n\n                                <p style=\"line-height: 1.5;padding-left: 0px!important;margin: 0;\" class=\"custom-newline\">American RE Group Mortgage</p>\n\n                                <p style=\"line-height: 1.5;padding-left: 0px!important;margin: 6px 0 0 0;\" class=\"custom-newline\">E:&nbsp;<a target=\"_blank\" rel=\"noopener noreferrer nofollow\" href=\"mailto:inbox@example.com\">inbox@example.com</a></p>\n\n                                <p style=\"line-height: 1.5;padding-left: 0px!important;margin: 0;\" class=\"custom-newline\">P: 888.900.5388 ext. 130</p>\n\n                                <p style=\"line-height: 1.5;padding-left: 0px!important;margin: 0;\" class=\"custom-newline\">4929 Wilshire Blvd, 7th Floor\n                                        <br>Los Angeles, CA 90010</p>\n\n                                <p style=\"line-height: 1.5;padding-left: 0px!important;margin: 0;\" class=\"custom-newline\">Company NMLS #1524674</p>\n                        </td>\n                        <td colspan=\"1\" rowspan=\"1\" style=\"vertical-align: middle; padding-left: 15px; text-align: center;\" valign=\"middle\" align=\"center\">\n\n                                <p style=\"line-height: 1.5;padding-left: 0px!important;\" class=\"custom-newline\"><img style=\"height: auto; width: auto; display: block; border-width: medium; border-style: none; border-color: currentcolor; border-image: initial; max-height: 80px; clear: both;\" src=\"https://example.com/avatar.png\" alt=\"AREG Logo\" title=\"AREG Logo\"></p>\n                        </td>\n                </tr>\n        </tbody>\n</table>\n    `,\n  },\n  {\n    email: \"inbox@example.com\",\n    firstName: \"Vanessa\",\n    signature: `\n      <table style=\"font-family: Arial, sans-serif; font-size: 14px; color: rgb(51, 51, 51); width: 100%;\" width=\"100%\">\n        <tbody valign=\"middle\">\n                <tr valign=\"inherit\">\n                        <td colspan=\"1\" rowspan=\"1\" style=\"vertical-align: top; padding-right: 10px;\" valign=\"top\">\n\n                                <p style=\"line-height: 1.5;padding-left: 0px!important;\" class=\"custom-newline\"><img style=\"height: auto; width: 85px; border-radius: 50%; display: block; clear: both;\" src=\"https://example.com/avatar.png\" alt=\"Agent\" width=\"85\" title=\"Agent\"></p>\n                        </td>\n                        <td colspan=\"1\" rowspan=\"1\" style=\"vertical-align: top; padding-right: 15px; border-left: 2px solid #004080; padding-left: 15px;\" valign=\"top\">\n\n                                <p style=\"line-height: 1.5;padding-left: 0px!important;margin: 0;font-weight: bold;font-size: 16px;color: #004080;\" class=\"custom-newline\"><strong>Vanessa Ryan</strong></p>\n\n                                <p style=\"line-height: 1.5;padding-left: 0px!important;margin: 0;\" class=\"custom-newline\">Marketing Associate</p>\n\n                                <p style=\"line-height: 1.5;padding-left: 0px!important;margin: 0;\" class=\"custom-newline\">American RE Group Mortgage</p>\n\n                                <p style=\"line-height: 1.5;padding-left: 0px!important;margin: 6px 0 0 0;\" class=\"custom-newline\">E:&nbsp;<a target=\"_blank\" rel=\"noopener noreferrer nofollow\" href=\"mailto:inbox@example.com\">inbox@example.com</a></p>\n\n                                <p style=\"line-height: 1.5;padding-left: 0px!important;margin: 0;\" class=\"custom-newline\">P: 888.900.5388 ext. 130</p>\n\n                                <p style=\"line-height: 1.5;padding-left: 0px!important;margin: 0;\" class=\"custom-newline\">4929 Wilshire Blvd, 7th Floor\n                                        <br>Los Angeles, CA 90010</p>\n\n                                <p style=\"line-height: 1.5;padding-left: 0px!important;margin: 0;\" class=\"custom-newline\">Company NMLS #1524674</p>\n                        </td>\n                        <td colspan=\"1\" rowspan=\"1\" style=\"vertical-align: middle; padding-left: 15px; text-align: center;\" valign=\"middle\" align=\"center\">\n\n                                <p style=\"line-height: 1.5;padding-left: 0px!important;\" class=\"custom-newline\"><img style=\"height: auto; width: auto; display: block; border-width: medium; border-style: none; border-color: currentcolor; border-image: initial; max-height: 80px; clear: both;\" src=\"https://example.com/avatar.png\" alt=\"AREG Logo\" title=\"AREG Logo\"></p>\n                        </td>\n                </tr>\n        </tbody>\n</table>\n    `,\n  },\n  {\n    email: \"inbox@example.com\",\n    firstName: \"Sidney\",\n    signature: `\n      <table style=\"font-family: Arial, sans-serif; font-size: 14px; color: rgb(51, 51, 51); width: 100%;\" width=\"100%\">\n        <tbody valign=\"middle\">\n                <tr valign=\"inherit\">\n                        <td colspan=\"1\" rowspan=\"1\" style=\"vertical-align: top; padding-right: 10px;\" valign=\"top\">\n\n                                <p style=\"line-height: 1.5;padding-left: 0px!important;\" class=\"custom-newline\"><img style=\"height: auto; width: 85px; border-radius: 50%; display: block; clear: both;\" src=\"https://example.com/avatar.png\" alt=\"Agent\" width=\"85\" title=\"Agent\"></p>\n                        </td>\n                        <td colspan=\"1\" rowspan=\"1\" style=\"vertical-align: top; padding-right: 15px; border-left: 2px solid #004080; padding-left: 15px;\" valign=\"top\">\n\n                                <p style=\"line-height: 1.5;padding-left: 0px!important;margin: 0;font-weight: bold;font-size: 16px;color: #004080;\" class=\"custom-newline\"><strong>Sidney Cruz</strong></p>\n\n                                <p style=\"line-height: 1.5;padding-left: 0px!important;margin: 0;\" class=\"custom-newline\">Marketing Associate</p>\n\n                                <p style=\"line-height: 1.5;padding-left: 0px!important;margin: 0;\" class=\"custom-newline\">American RE Group Mortgage</p>\n\n                                <p style=\"line-height: 1.5;padding-left: 0px!important;margin: 6px 0 0 0;\" class=\"custom-newline\">E:&nbsp;<a target=\"_blank\" rel=\"noopener noreferrer nofollow\" href=\"mailto:inbox@example.com\">inbox@example.com</a></p>\n\n                                <p style=\"line-height: 1.5;padding-left: 0px!important;margin: 0;\" class=\"custom-newline\">P: 888.900.5388 ext. 130</p>\n\n                                <p style=\"line-height: 1.5;padding-left: 0px!important;margin: 0;\" class=\"custom-newline\">4929 Wilshire Blvd, 7th Floor\n                                        <br>Los Angeles, CA 90010</p>\n\n                                <p style=\"line-height: 1.5;padding-left: 0px!important;margin: 0;\" class=\"custom-newline\">Company NMLS #1524674</p>\n                        </td>\n                        <td colspan=\"1\" rowspan=\"1\" style=\"vertical-align: middle; padding-left: 15px; text-align: center;\" valign=\"middle\" align=\"center\">\n\n                                <p style=\"line-height: 1.5;padding-left: 0px!important;\" class=\"custom-newline\"><img style=\"height: auto; width: auto; display: block; border-width: medium; border-style: none; border-color: currentcolor; border-image: initial; max-height: 80px; clear: both;\" src=\"https://example.com/avatar.png\" alt=\"AREG Logo\" title=\"AREG Logo\"></p>\n                        </td>\n                </tr>\n        </tbody>\n</table>\n    `,\n  },\n  {\n    email: \"inbox@example.com\",\n    firstName: \"Sarah\",\n    signature: `\n      <table style=\"font-family: Arial, sans-serif; font-size: 14px; color: rgb(51, 51, 51); width: 100%;\" width=\"100%\">\n        <tbody valign=\"middle\">\n                <tr valign=\"inherit\">\n                        <td colspan=\"1\" rowspan=\"1\" style=\"vertical-align: top; padding-right: 10px;\" valign=\"top\">\n\n                                <p style=\"line-height: 1.5;padding-left: 0px!important;\" class=\"custom-newline\"><img style=\"height: auto; width: 85px; border-radius: 50%; display: block; clear: both;\" src=\"https://example.com/avatar.png\" alt=\"Agent\" width=\"85\" title=\"Agent\" data-clarity-loaded=\"2i5xfl\"></p>\n                        </td>\n                        <td colspan=\"1\" rowspan=\"1\" style=\"vertical-align: top; padding-right: 15px; border-left: 2px solid #004080; padding-left: 15px;\" valign=\"top\">\n\n                                <p style=\"line-height: 1.5;padding-left: 0px!important;margin: 0;font-weight: bold;font-size: 16px;color: #004080;\" class=\"custom-newline\"><strong>Sarah Bannon</strong></p>\n\n                                <p style=\"line-height: 1.5;padding-left: 0px!important;margin: 0;\" class=\"custom-newline\"><span style=\"font-size: 15px; font-family: Arial, sans-serif; color: rgb(0, 0, 0);\">Marketing Associate</span></p>\n\n                                <p style=\"line-height: 1.5;padding-left: 0px!important;margin: 0;\" class=\"custom-newline\">American RE Group Mortgage</p>\n\n                                <p style=\"line-height: 1.5;padding-left: 0px!important;margin: 6px 0 0 0;\" class=\"custom-newline\">E:&nbsp;<a target=\"_blank\" rel=\"noopener noreferrer nofollow\" href=\"mailto:inbox@example.com\">inbox@example.com</a></p>\n\n                                <p style=\"line-height: 1.5;padding-left: 0px!important;margin: 0;\" class=\"custom-newline\">P: 888.900.5388 ext. 130</p>\n\n                                <p style=\"line-height: 1.5;padding-left: 0px!important;margin: 0;\" class=\"custom-newline\">4929 Wilshire Blvd, 7th Floor\n                                        <br>Los Angeles, CA 90010</p>\n\n                                <p style=\"line-height: 1.5;padding-left: 0px!important;margin: 0;\" class=\"custom-newline\">Company NMLS #1524674</p>\n                        </td>\n                        <td colspan=\"1\" rowspan=\"1\" style=\"vertical-align: middle; padding-left: 15px; text-align: center;\" valign=\"middle\" align=\"center\">\n\n                                <p style=\"line-height: 1.5;padding-left: 0px!important;\" class=\"custom-newline\"><img style=\"height: auto; width: auto; display: block; border-width: medium; border-style: none; border-color: currentcolor; border-image: initial; max-height: 80px; clear: both;\" src=\"https://example.com/avatar.png\" alt=\"AREG Logo\" title=\"AREG Logo\" data-clarity-loaded=\"mr51p4\"></p>\n                        </td>\n                </tr>\n        </tbody>\n</table>\n    `,\n  },\n  {\n    email: \"inbox@example.com\",\n    firstName: \"Stacy\",\n    signature: `\n      <table style=\"font-family: Arial, sans-serif; font-size: 14px; color: rgb(51, 51, 51); width: 100%;\" width=\"100%\">\n        <tbody valign=\"middle\">\n                <tr valign=\"inherit\">\n                        <td colspan=\"1\" rowspan=\"1\" style=\"vertical-align: top; padding-right: 10px;\" valign=\"top\">\n\n                                <p style=\"line-height: 1.5;padding-left: 0px!important;\" class=\"custom-newline\"><img style=\"height: auto; width: 85px; border-radius: 50%; display: block; clear: both;\" src=\"https://example.com/avatar.png\" alt=\"Agent\" width=\"85\" title=\"Agent\" data-clarity-loaded=\"bgjlov\"></p>\n                        </td>\n                        <td colspan=\"1\" rowspan=\"1\" style=\"vertical-align: top; padding-right: 15px; border-left: 2px solid #004080; padding-left: 15px;\" valign=\"top\">\n\n                                <p style=\"line-height: 1.5;padding-left: 0px!important;margin: 0;font-weight: bold;font-size: 16px;color: #004080;\" class=\"custom-newline\"><strong>Stacy Pearsall</strong></p>\n\n                                <p style=\"line-height: 1.5;padding-left: 0px!important;margin: 0;\" class=\"custom-newline\"><span style=\"font-size: 15px; font-family: Arial, sans-serif; color: rgb(0, 0, 0);\">Marketing Associate</span></p>\n\n                                <p style=\"line-height: 1.5;padding-left: 0px!important;margin: 0;\" class=\"custom-newline\">American RE Group Mortgage</p>\n\n                                <p style=\"line-height: 1.5;padding-left: 0px!important;margin: 6px 0 0 0;\" class=\"custom-newline\">E:&nbsp;<a target=\"_blank\" rel=\"noopener noreferrer nofollow\" href=\"mailto:inbox@example.com\">inbox@example.com</a></p>\n\n                                <p style=\"line-height: 1.5;padding-left: 0px!important;margin: 0;\" class=\"custom-newline\">P: 888.900.5388 ext. 130</p>\n\n                                <p style=\"line-height: 1.5;padding-left: 0px!important;margin: 0;\" class=\"custom-newline\">4929 Wilshire Blvd, 7th Floor\n                                        <br>Los Angeles, CA 90010</p>\n\n                                <p style=\"line-height: 1.5;padding-left: 0px!important;margin: 0;\" class=\"custom-newline\">Company NMLS #1524674</p>\n                        </td>\n                        <td colspan=\"1\" rowspan=\"1\" style=\"vertical-align: middle; padding-left: 15px; text-align: center;\" valign=\"middle\" align=\"center\">\n\n                                <p style=\"line-height: 1.5;padding-left: 0px!important;\" class=\"custom-newline\"><img style=\"height: auto; width: auto; display: block; border-width: medium; border-style: none; border-color: currentcolor; border-image: initial; max-height: 80px; clear: both;\" src=\"https://example.com/avatar.png\" alt=\"AREG Logo\" title=\"AREG Logo\" data-clarity-loaded=\"1tow2vb\"></p>\n                        </td>\n                </tr>\n        </tbody>\n</table>\n    `,\n  },\n  {\n    email: \"inbox@example.com\",\n    firstName: \"Brooke\",\n    signature: `\n      <table style=\"font-family: Arial, sans-serif; font-size: 14px; color: rgb(51, 51, 51); width: 100%;\" width=\"100%\">\n        <tbody valign=\"middle\">\n                <tr valign=\"inherit\">\n                        <td colspan=\"1\" rowspan=\"1\" style=\"vertical-align: top; padding-right: 10px;\" valign=\"top\">\n\n                                <p style=\"line-height: 1.5;padding-left: 0px!important;\" class=\"custom-newline\"><img style=\"height: auto; width: 85px; border-radius: 50%; display: block; clear: both;\" src=\"https://storage.googleapis.com/msgsndr/ltxGum94dRfwKr5dJHhC/media/69160f2cc48ef37018c58e2a.png\" alt=\"Agent\" width=\"85\" title=\"Agent\"></p>\n                        </td>\n                        <td colspan=\"1\" rowspan=\"1\" style=\"vertical-align: top; padding-right: 15px; border-left: 2px solid #004080; padding-left: 15px;\" valign=\"top\">\n\n                                <p style=\"line-height: 1.5;padding-left: 0px!important;margin: 0;font-weight: bold;font-size: 16px;color: #004080;\" class=\"custom-newline\"><strong>Brooke Martinez</strong></p>\n\n                                <p style=\"line-height: 1.5;padding-left: 0px!important;margin: 0;\" class=\"custom-newline\">Account Executive</p>\n\n                                <p style=\"line-height: 1.5;padding-left: 0px!important;margin: 0;\" class=\"custom-newline\">American RE Group Mortgage</p>\n\n                                <p style=\"line-height: 1.5;padding-left: 0px!important;margin: 6px 0 0 0;\" class=\"custom-newline\">E:&nbsp;<a target=\"_blank\" rel=\"noopener noreferrer nofollow\" href=\"mailto:inbox@example.com\">inbox@example.com</a></p>\n\n                                <p style=\"line-height: 1.5;padding-left: 0px!important;margin: 0;\" class=\"custom-newline\">P: 888.900.5388 ext.126</p>\n\n                                <p style=\"line-height: 1.5;padding-left: 0px!important;margin: 0;\" class=\"custom-newline\">4929 Wilshire Blvd, 7th Floor\n                                        <br>Los Angeles, CA 90010</p>\n\n                                <p style=\"line-height: 1.5;padding-left: 0px!important;margin: 0;\" class=\"custom-newline\">Company NMLS #1524674</p>\n                        </td>\n                        <td colspan=\"1\" rowspan=\"1\" style=\"vertical-align: middle; padding-left: 15px; text-align: center;\" valign=\"middle\" align=\"center\">\n\n                                <p style=\"line-height: 1.5;padding-left: 0px!important;\" class=\"custom-newline\"><img style=\"height: auto; width: auto; display: block; border-width: medium; border-style: none; border-color: currentcolor; border-image: initial; max-height: 80px; clear: both;\" src=\"https://example.com/avatar.png\" alt=\"AREG Logo\" title=\"AREG Logo\"></p>\n                        </td>\n                </tr>\n        </tbody>\n</table>\n    `,\n  },\n  {\n    email: \"inbox@example.com\",\n    firstName: \"John\",\n    signature: `\n     <table data-pm-slice='3 3 -2 [\"table\",{\"class\":null,\"style\":\"font-family: Arial, sans-serif; font-size: 14px; color: #333;\",\"dataAttributes\":{}}]' id=\"isPasted\">\n        <tbody valign=\"middle\">\n                <tr valign=\"inherit\">\n                        <td colspan=\"1\" rowspan=\"1\" style=\"vertical-align: top; padding-right: 10px;\" valign=\"top\">\n\n                                <p style=\"line-height: 1.5;padding-left: 0px!important;margin: 0;\"><img style=\"height: auto; width: 85px; border-radius: 50%; display: block; clear: both;\" src=\"https://permanent-assets-download.flockmail.com/signature/9534841/2026-03-17_9273a9c42b8eaa4599dc_36197\" alt=\"Agent\" width=\"85\" title=\"Agent\" data-clarity-loaded=\"1kglpir\"></p>\n                        </td>\n                        <td colspan=\"1\" rowspan=\"1\" style=\"vertical-align: top; padding-right: 15px; border-left: 2px solid #004080; padding-left: 15px;\" valign=\"top\">\n\n                                <p style=\"line-height: 1.5;padding-left: 0px!important;margin: 0;font-weight: bold;font-size: 16px;color: #004080;\"><strong>John Birman</strong></p>\n\n                                <p style=\"line-height: 1.5;padding-left: 0px!important;margin: 0;\">Account Executive</p>\n\n                                <p style=\"line-height: 1.5;padding-left: 0px!important;margin: 0;\">American RE Group Mortgage</p>\n\n                                <p style=\"line-height: 1.5;padding-left: 0px!important;margin: 6px 0 0 0;\">E:&nbsp;<a target=\"_blank\" rel=\"noopener noreferrer nofollow\" href=\"mailto:inbox@example.com\">inbox@example.com</a></p>\n\n                                <p style=\"line-height: 1.5;padding-left: 0px!important;margin: 0;\">P: 888.900.5388 ext.118</p>\n\n                                <p style=\"line-height: 1.5;padding-left: 0px!important;margin: 0;\">4929 Wilshire Blvd, 7th Floor\n                                        <br>Los Angeles, CA 90010</p>\n                        </td>\n                        <td colspan=\"1\" rowspan=\"1\" style=\"vertical-align: middle; padding-left: 15px; text-align: center;\" valign=\"middle\" align=\"center\">\n\n                                <p style=\"line-height: 1.5;padding-left: 0px!important;margin: 0;\"><img style=\"height: auto; width: auto; display: block; border-width: medium; border-style: none; border-color: currentcolor; border-image: initial; max-height: 80px; clear: both;\" src=\"https://permanent-assets-download.flockmail.com/signature/9534841/2026-03-17_f2b5f18695e1311f5820_10685\" alt=\"AREG Logo\" title=\"AREG Logo\" data-clarity-loaded=\"1ag97fw\"></p>\n                        </td>\n                </tr>\n        </tbody>\n</table>\n    `,\n  },\n];\n\n// Find matching sender\nconst sender = senders.find(s => s.email.toLowerCase().startsWith(incomingPrefix)) || senders[0];\n\n// 3. Extract First Name from Full Name\nlet fullName = (inputData.agentName || \"there\").trim();\nlet firstName = fullName;\n\n// Simple and reliable way to get first name\nif (fullName.includes(\" \")) {\n  firstName = fullName.split(\" \")[0].trim();\n}\n\n// Optional: Capitalize first letter (recommended for emails)\nfirstName = firstName.charAt(0).toUpperCase() + firstName.slice(1).toLowerCase();\n\n// 3. Email Templates - Add as many variations as you want\nconst emailTemplates = [\n  {\n    subject: `Here\u2019s the flyer for ${inputData.address}`,\n    body: `\n      <p>Hi ${firstName},</p>\n\n<p style=\"margin-bottom: 15px;\">\n  Here it is \u2014 \n  <a href=\"${inputData.flyerUrl}\" target=\"_blank\" style=\"color: #007bff; font-weight: bold; text-decoration: underline;\">[Flyer Link 1]</a>\n</p>\n\n<p>\n  And here\u2019s a second version \u2014 \n  <a href=\"${inputData.flyerUrl2}\" target=\"_blank\" style=\"color: #007bff; font-weight: bold; text-decoration: underline;\">[Flyer Link 2]</a>\n</p>\n<p style=\"margin-bottom: 20px;\">\n  And here\u2019s a third version \u2014 \n  <a href=\"${inputData.flyerUrl3}\" target=\"_blank\" style=\"color: #007bff; font-weight: bold; text-decoration: underline;\">[Flyer Link 3]</a>\n</p>\n\n<p style=\"line-height: 1.6;\">\n  It breaks down the estimated monthly payment at <strong>3.5%, 10%, and 20% down</strong>, so buyers can quickly get a feel for affordability. Feel free to print it out or pull it up on your phone during the open house.\n</p>\n    `\n  },\n  {\n    subject: `Your open house flyer is ready ${inputData.address}`,\n    body: `\n      <p>Hey ${firstName},</p>\n      <p>Just sent it over \u2014 \n          <a href=\"${inputData.flyerUrl}\" target=\"_blank\" style=\"color: #007bff; font-weight: bold; text-decoration: underline;\">[Flyer Link 1]\n          </a>\n      </p>\n      <p>\n        And here\u2019s a second version \u2014 \n        <a href=\"${inputData.flyerUrl2}\" target=\"_blank\" style=\"color: #007bff; font-weight: bold; text-decoration: underline;\">[Flyer Link 2]</a>\n      </p>\n      <p style=\"margin-bottom: 20px;\">\n        And here\u2019s a third version \u2014 \n        <a href=\"${inputData.flyerUrl3}\" target=\"_blank\" style=\"color: #007bff; font-weight: bold; text-decoration: underline;\">[Flyer Link 3]</a>\n      </p>\n      <p>It\u2019s clean, simple, and easy for buyers to read at a glance. A lot of agents either keep it on their phone or print a few copies to hand out during the open house.\n      </p>\n      <p>Hope it helps this weekend!</p>\n    `\n  },\n  {\n    subject: `Your flyer is ready for ${inputData.address}`,\n    body: `\n      <p>Hey ${firstName},</p>\n      \n      <p>Here\u2019s the flyer:  \n        <a href=\"${inputData.flyerUrl}\" target=\"_blank\" style=\"color: #007bff; font-weight: bold; text-decoration: underline;\">[Flyer Link 1]\n          </a>\n      </p>\n      <p>\n        And here\u2019s a second version \u2014 \n        <a href=\"${inputData.flyerUrl2}\" target=\"_blank\" style=\"color: #007bff; font-weight: bold; text-decoration: underline;\">[Flyer Link 2]</a>\n      </p>\n      <p style=\"margin-bottom: 20px;\">\n        And here\u2019s a third version \u2014 \n        <a href=\"${inputData.flyerUrl3}\" target=\"_blank\" style=\"color: #007bff; font-weight: bold; text-decoration: underline;\">[Flyer Link 3]</a>\n      </p>\n      <p>\n        It lays out the estimated payment across different down payment options, which helps buyers quickly figure out whether the home could work for them. That usually leads to smoother conversations and more serious interest.\n      </p>\n      \n      <p>Let me know how the open house goes!</p>\n    `\n  },\n  {\n    subject: `Here\u2019s your open house flyer for  ${inputData.address}`,\n    body: `\n      <p>Hey ${firstName},</p>\n      \n      <p>Here\u2019s the one I made for your listing \u2014 \n        <a href=\"${inputData.flyerUrl}\" target=\"_blank\" style=\"color: #007bff; font-weight: bold; text-decoration: underline;\">[Flyer Link 1]\n        </a>\n      </p>\n      <p>\n        And here\u2019s a second version \u2014 \n        <a href=\"${inputData.flyerUrl2}\" target=\"_blank\" style=\"color: #007bff; font-weight: bold; text-decoration: underline;\">[Flyer Link 2]</a>\n      </p>\n      <p style=\"margin-bottom: 20px;\">\n        And here\u2019s a third version \u2014 \n        <a href=\"${inputData.flyerUrl3}\" target=\"_blank\" style=\"color: #007bff; font-weight: bold; text-decoration: underline;\">[Flyer Link 3]</a>\n      </p>  \n      <p>\n        Agents have been getting really positive feedback from buyers using these because it makes the numbers feel more real and easier to understand. It\u2019s a simple way to make the property feel more approachable.\n      </p>\n      \n      <p>Good luck this weekend, let me know how it goes!</p>\n    `\n  },\n  {\n    subject: `Your flyer is ready for \u2014 ${inputData.address}`,\n    body: `\n      <p>Hey ${firstName},</p>\n      \n      <p>Got it ready for you \u2014 \n        <a href=\"${inputData.flyerUrl}\" target=\"_blank\" style=\"color: #007bff; font-weight: bold; text-decoration: underline;\">[Flyer Link 1]</a>\n      </p>\n      <p>\n        And here\u2019s a second version \u2014 \n        <a href=\"${inputData.flyerUrl2}\" target=\"_blank\" style=\"color: #007bff; font-weight: bold; text-decoration: underline;\">[Flyer Link 2]</a>\n      </p>\n      <p style=\"margin-bottom: 20px;\">\n        And here\u2019s a third version \u2014 \n        <a href=\"${inputData.flyerUrl3}\" target=\"_blank\" style=\"color: #007bff; font-weight: bold; text-decoration: underline;\">[Flyer Link 3]</a>\n      </p>\n      <p>\n        The next time a buyer asks what the payment might look like, you\u2019ll have something clear and professional ready to show instead of estimating on the spot. It makes open house conversations a lot easier.\n      </p>\n      \n      <p>Hope it helps this weekend!</p>\n    `\n  },\n  {\n    subject: `Here\u2019s the flyer I made for \u2014 ${inputData.address}`,\n    body: `\n      <p>Hey ${firstName},</p>\n      \n      <p>Here it is \u2014 \n        <a href=\"${inputData.flyerUrl}\" target=\"_blank\" style=\"color: #007bff; font-weight: bold; text-decoration: underline;\">[Flyer Link 1]</a>\n      </p>\n      <p>\n        And here\u2019s a second version \u2014 \n        <a href=\"${inputData.flyerUrl2}\" target=\"_blank\" style=\"color: #007bff; font-weight: bold; text-decoration: underline;\">[Flyer Link 2]</a>\n      </p>\n      <p style=\"margin-bottom: 20px;\">\n        And here\u2019s a third version \u2014 \n        <a href=\"${inputData.flyerUrl3}\" target=\"_blank\" style=\"color: #007bff; font-weight: bold; text-decoration: underline;\">[Flyer Link 3]</a>\n      </p>\n      <p>\n        It already includes the payment breakdowns at 3.5%, 10%, and 20% down, so buyers can look at it and immediately start connecting the home to a real monthly number. Feel free to print it or send it digitally.\n      </p>\n      \n      <p>Let me know if you want anything adjusted!</p>\n    `\n  },\n  {\n    subject: `Your flyer is ready for \u2014 ${inputData.address}`,\n    body: `\n      <p>Hey ${firstName},</p>\n      \n      <p>Here\u2019s the flyer for your open house \u2014 \n        <a href=\"${inputData.flyerUrl}\" target=\"_blank\" style=\"color: #007bff; font-weight: bold; text-decoration: underline;\">[Flyer Link 1]</a>\n      </p>\n      <p>\n        And here\u2019s a second version \u2014 \n        <a href=\"${inputData.flyerUrl2}\" target=\"_blank\" style=\"color: #007bff; font-weight: bold; text-decoration: underline;\">[Flyer Link 2]</a>\n      </p>\n      <p style=\"margin-bottom: 20px;\">\n        And here\u2019s a third version \u2014 \n        <a href=\"${inputData.flyerUrl3}\" target=\"_blank\" style=\"color: #007bff; font-weight: bold; text-decoration: underline;\">[Flyer Link 3]</a>\n      </p>\n      <p>\n        One added benefit with these is that when buyers see real payment numbers, it sometimes leads to the \u201cwe\u2019d need to sell first\u201d conversation, which can open the door to future listing opportunities too.\n      </p>\n      \n      <p>Good luck this weekend!</p>\n    `\n  },\n  {\n    subject: `Flyer ready for \u2014 ${inputData.address}`,\n    body: `\n      <p>Hey ${firstName},</p>\n      \n      <p>Here you go \u2014 \n        <a href=\"${inputData.flyerUrl}\" target=\"_blank\" style=\"color: #007bff; font-weight: bold; text-decoration: underline;\">[Flyer Link 1]</a>\n      </p>\n      <p>\n        And here\u2019s a second version \u2014 \n        <a href=\"${inputData.flyerUrl2}\" target=\"_blank\" style=\"color: #007bff; font-weight: bold; text-decoration: underline;\">[Flyer Link 2]</a>\n      </p>\n      <p style=\"margin-bottom: 20px;\">\n        And here\u2019s a third version \u2014 \n        <a href=\"${inputData.flyerUrl3}\" target=\"_blank\" style=\"color: #007bff; font-weight: bold; text-decoration: underline;\">[Flyer Link 3]</a>\n      </p>\n      <p>\n        Clean layout, real numbers, and ready to use at the open house. You can print a few copies or just keep it handy on your phone.\n      </p>\n      \n      <p>Let me know how it goes!</p>\n    `\n  },\n  {\n    subject: `Flyer ready for \u2014 ${inputData.address}`,\n    body: `\n      <p>Hey ${firstName},</p>\n      \n      <p>Here's the flyer \u2014 \n        <a href=\"${inputData.flyerUrl}\" target=\"_blank\" style=\"color: #007bff; font-weight: bold; text-decoration: underline;\">[Flyer Link 1]</a>\n      </p>\n      <p>\n        And here\u2019s a second version \u2014 \n        <a href=\"${inputData.flyerUrl2}\" target=\"_blank\" style=\"color: #007bff; font-weight: bold; text-decoration: underline;\">[Flyer Link 2]</a>\n      </p>\n      <p style=\"margin-bottom: 20px;\">\n        And here\u2019s a third version \u2014 \n        <a href=\"${inputData.flyerUrl3}\" target=\"_blank\" style=\"color: #007bff; font-weight: bold; text-decoration: underline;\">[Flyer Link 3]</a>\n      </p>\n      <p>\n        Showing buyers actual payment scenarios instead of just the listing price tends to change the conversation. It helps them engage faster because they can react to something more concrete right away.\n      </p>\n      \n      <p>I hope it makes a difference this weekend!</p>\n    `\n  },\n  {\n    subject: `Here\u2019s that flyer for ${inputData.address}`,\n    body: `\n      <p>Hey ${firstName},</p>\n      \n      <p>Here it is! \u2014 \n        <a href=\"${inputData.flyerUrl}\" target=\"_blank\" style=\"color: #007bff; font-weight: bold; text-decoration: underline;\">[Flyer Link 1]</a>\n      </p>\n      <p>\n        And here\u2019s a second version \u2014 \n        <a href=\"${inputData.flyerUrl2}\" target=\"_blank\" style=\"color: #007bff; font-weight: bold; text-decoration: underline;\">[Flyer Link 2]</a>\n      </p>\n      <p style=\"margin-bottom: 20px;\">\n        And here\u2019s a third version \u2014 \n        <a href=\"${inputData.flyerUrl3}\" target=\"_blank\" style=\"color: #007bff; font-weight: bold; text-decoration: underline;\">[Flyer Link 3]</a>\n      </p>\n      <p>\n        Just drop in the link and you\u2019re all set. Print a few copies or keep it on your phone during the open house \u2014 either way, it gives buyers something quick and useful to look at.\n      </p>\n      \n      <p>Hope you get a great turnout this weekend!</p>\n    `\n  }\n];\n// === Rotation Logic for Email Templates ===\nconst staticData = $getWorkflowStaticData(\"global\");\nif (staticData.flyerTemplateCounter === undefined) {\n  staticData.flyerTemplateCounter = 0;\n}\n\nconst templateIndex = staticData.flyerTemplateCounter % emailTemplates.length;\nstaticData.flyerTemplateCounter += 1;\n\nconst template = emailTemplates[templateIndex];\n\n// 4. Build final HTML email\nconst htmlEmail = `\n<!DOCTYPE html>\n<html>\n<body style=\"margin:0; padding:20px; font-family: Arial, sans-serif; color:#333; line-height:1.6;\">\n  \n  ${template.body}\n  \n  <div style=\"height: 35px;\"></div>\n  \n  ${sender.signature}\n\n  <!-- Unsubscribe -->\n  <div style=\"margin-top: 40px; padding-top: 20px; border-top: 1px solid #eeeeee; text-align: center;\">\n    <p style=\"font-size: 13px; color: #777777;\">\n      If you no longer wish to receive these emails, \n      <a href=\"{{ unsubscribe }}\" style=\"color: #004080; text-decoration: underline;\">unsubscribe here</a>\n    </p>\n  </div>\n\n</body>\n</html>\n`;\n\n// 5. Return data\nreturn {\n  json: {\n    ...inputData,\n    senderEmail: sender.email,\n    subject: template.subject,           // Rotating subject\n    htmlEmail: htmlEmail,\n    usedTemplateIndex: templateIndex     // for debugging\n  }\n};"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1616,
+        176
+      ],
+      "id": "a4e35917-7c5c-4838-8fad-73a41093a486",
+      "name": "Generate HTML Email"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "253cfbd9-0d68-4d42-9289-3ff289610f27",
+              "leftValue": "={{ $json.body.scraperType }}",
+              "rightValue": "matrix_mls_batch_scraper",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            },
+            {
+              "id": "33bf2082-3a18-4e09-8d8b-74f94a4fd28e",
+              "leftValue": "={{ $json.body.scraperType }}",
+              "rightValue": "matrix_mls_agent_scraper",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            },
+            {
+              "id": "d29f6f8c-f9fe-480e-8379-1d1f21721e54",
+              "leftValue": "={{ $json.body.scraperType }}",
+              "rightValue": "beaches_mls_batch_scraper",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "or"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        48,
+        1040
+      ],
+      "id": "2aefc550-3472-45c7-8c9a-950174b0f870",
+      "name": "If2"
+    },
+    {
+      "parameters": {
+        "sendTo": "inbox@example.com, inbox@example.com",
+        "subject": "=FLYER DELIVERED FOR {{ $('Edit Fields2').item.json.address }}",
+        "message": "=<!DOCTYPE html>\n<html>\n<head>\n    <style>\n        body { font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; background-color: #f9f9f9; margin: 0; padding: 20px; }\n        .wrapper { max-width: 500px; margin: 0 auto; background: #ffffff; border-radius: 8px; border: 1px solid #eeeeee; overflow: hidden; }\n        .banner { background-color: #333333; color: #ffffff; padding: 15px; text-align: center; font-size: 14px; letter-spacing: 1px; font-weight: bold; }\n        .body-content { padding: 30px; text-align: center; color: #444444; }\n        .address-text { font-size: 18px; color: #1a73e8; margin-bottom: 10px; font-weight: bold; }\n        .button { display: inline-block; padding: 12px 25px; background-color: #1a73e8; color: #ffffff; text-decoration: none; border-radius: 4px; font-weight: bold; margin: 8px; }\n        .footer { padding: 15px; font-size: 11px; color: #999999; text-align: center; background: #fafafa; }\n    </style>\n</head>\n<body>\n    <div class=\"wrapper\">\n        <div class=\"banner\">FLYER DELIVERED</div>\n        <div class=\"body-content\">\n            <p style=\"margin-top: 0;\">The open house flyers have been successfully sent to the agent for:</p>\n            <div class=\"address-text\">\n               {{ $('Edit Fields2').item.json.address }} \n            </div>\n            <p>You can review all 3 flyer versions below:</p>\n            <a href=\"{{ $('Edit Fields2').item.json.flyerUrl }}\" class=\"button\">View Flyer 1</a>\n            <a href=\"{{ $('Edit Fields2').item.json.flyerUrl2 }}\" class=\"button\">View Flyer 2</a>\n            <a href=\"{{ $('Edit Fields2').item.json.flyerUrl3 }}\" class=\"button\">View Flyer 3</a>\n        </div>\n        <div class=\"footer\">\n            Automated Delivery Confirmation \u2022 MLS Open House FLyer System\n        </div>\n    </div>\n</body>\n</html>",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        2288,
+        80
+      ],
+      "id": "88cd59b9-a008-4ed8-b36e-562659223e9c",
+      "name": "Notify Flyer Delivery",
+      "webhookId": "96e189d5-bbcb-4502-94ef-f6704220be3b",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "PTQoSkcwHT2o5k1F",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "inbox@example.com, inbox@example.com",
+        "subject": "MLS Outreach Completed",
+        "message": "=<!DOCTYPE html>\n<html>\n<head>\n    <style>\n        body { font-family: Arial, sans-serif; background-color: #f4f4f4; margin: 0; padding: 20px; }\n        .container { max-width: 600px; margin: 0 auto; background: #ffffff; border: 1px solid #dddddd; border-radius: 5px; overflow: hidden; }\n        .header { background-color: #1a73e8; color: #ffffff; padding: 20px; text-align: center; }\n        .content { padding: 30px; line-height: 1.5; color: #333333; }\n        .status-box { background-color: #e6fffa; border: 1px solid #38a169; color: #234e52; padding: 15px; border-radius: 4px; text-align: center; font-weight: bold; }\n        .footer { background-color: #f9f9f9; padding: 15px; text-align: center; font-size: 12px; color: #777777; }\n    </style>\n</head>\n<body>\n    <div class=\"container\">\n        <div class=\"header\">\n            <h2 style=\"margin: 0;\">Automation Notification</h2>\n        </div>\n        <div class=\"content\">\n            <p>Hello,</p>\n            <p>This is an automated update regarding the <strong>MLS Agent Outreach</strong> project.</p>\n            \n            <div class=\"status-box\">\n                \u2705 INITIAL OUTREACH SUCCESSFULLY COMPLETED\n            </div>\n\n            <p>The scraper has finished processing the current list of realtors, and all initial outreach emails have been dispatched through the automation pipeline.</p>\n            \n            <p>No further action is required at this stage.</p>\n        </div>\n        <div class=\"footer\">\n            Sent via n8n Workflow Automation\n        </div>\n    </div>\n</body>\n</html>",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        272,
+        1136
+      ],
+      "id": "474893b7-98fb-471d-8077-8ac2ead311a0",
+      "name": "Notify Initial Outreach Completion",
+      "webhookId": "6c17deaa-3be8-49ef-a8a6-5d65ceec79be",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "PTQoSkcwHT2o5k1F",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://26a7m7lmfrjhnw3wia4dfcafay0cwgxy.lambda-url.us-east-1.on.aws/",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"agentEmail\": \"{{ $('Code in JavaScript').item.json.agentEmail }}\",\n  \"tag\": [\"OH FLYER {{ $now.format('yyyy-MM-dd') }}\", \"oh flyer - sent\"]\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        2064,
+        176
+      ],
+      "id": "b923504e-1782-4aee-af61-baf074ee529e",
+      "name": "Update Tag(OH FLYER) in GHL"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1BouoQwmq1R-69ESpthJn7wMOm0sPLpMwb5qTtKwlLUU",
+          "mode": "list",
+          "cachedResultName": "OPEN HOUSE RATE CHARTS TO USE - MASTER *****",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1BouoQwmq1R-69ESpthJn7wMOm0sPLpMwb5qTtKwlLUU/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1622139092,
+          "mode": "list",
+          "cachedResultName": "JUMBO BANK STATEMENT 20% DOWN ",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1BouoQwmq1R-69ESpthJn7wMOm0sPLpMwb5qTtKwlLUU/edit#gid=1622139092"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        48,
+        368
+      ],
+      "id": "99b9e610-4fab-4321-b94c-3764894641dd",
+      "name": "Get 20% JUMBO",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "8hZazsNy4l5NVt6y",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1BouoQwmq1R-69ESpthJn7wMOm0sPLpMwb5qTtKwlLUU",
+          "mode": "list",
+          "cachedResultName": "OPEN HOUSE RATE CHARTS TO USE - MASTER *****",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1BouoQwmq1R-69ESpthJn7wMOm0sPLpMwb5qTtKwlLUU/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 220336884,
+          "mode": "list",
+          "cachedResultName": "JUMBO CONVENTIONAL  25% DOWN",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1BouoQwmq1R-69ESpthJn7wMOm0sPLpMwb5qTtKwlLUU/edit#gid=220336884"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        48,
+        560
+      ],
+      "id": "355602c3-d038-4aea-a32f-fe26d9da82e2",
+      "name": "Get 20% JUMBO Conv",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "8hZazsNy4l5NVt6y",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1BouoQwmq1R-69ESpthJn7wMOm0sPLpMwb5qTtKwlLUU",
+          "mode": "list",
+          "cachedResultName": "OPEN HOUSE RATE CHARTS TO USE - MASTER *****",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1BouoQwmq1R-69ESpthJn7wMOm0sPLpMwb5qTtKwlLUU/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 220336884,
+          "mode": "list",
+          "cachedResultName": "JUMBO CONVENTIONAL  25% DOWN",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1BouoQwmq1R-69ESpthJn7wMOm0sPLpMwb5qTtKwlLUU/edit#gid=220336884"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        48,
+        752
+      ],
+      "id": "93db8909-785d-4b86-823e-5ffd5ab6c3fd",
+      "name": "Get 25% JUMBO Conv",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "8hZazsNy4l5NVt6y",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// // 1. Listing price\n// const rawListingPrice = $('If').first().json.body.listPrice;\n// const priceParts = rawListingPrice.split(/[\\/-]/);\n// const cleanListingPrice = parseInt(\n//   priceParts[priceParts.length - 1].replace(/[$,]/g, '')\n// );\n\n// // 2. Helper functions\n// const parseMoney = (val) => parseInt(String(val).replace(/[$,]/g, ''));\n// const parsePercent = (val) => parseFloat(String(val).replace('%', '')) / 100;\n// // 3. Get and normalize rows\n// const rows = $input.all().map(item => {\n//   const r = item.json;\n//   return {\n//     row_number: r.row_number,\n//     \"Purchase Price\": parseMoney(r[\"Purchase Price\"]),\n//     \"Down Payment\": parsePercent(r[\"Down Payment\"]),\n//     \"Rate\": r[\"Rate\"],\n//     \"Payment \": r[\"Payment \"],\n//     \"Points\": parseFloat(r[\"Points\"] || 0)\n//   };\n// });\n\n// // 4. Filter + pick best match\n// const match = rows\n//   .filter(r => r[\"Purchase Price\"] <= cleanListingPrice)\n//   .sort((a, b) => b[\"Purchase Price\"] - a[\"Purchase Price\"])[0];\n\n// // 5. Return with category tag\n// if (match) {\n//   return [{ json: { ...match, category: \"jumbo_bank_20\" } }];\n// } else {\n//   return [{ json: {\n//     row_number: 0,\n//     \"Purchase Price\": 0,\n//     \"Down Payment\": 0.2,\n//     \"Rate\": \"N/A\",\n//     \"Payment \": \"$0\",\n//     \"Points\": 0,\n//     category: \"jumbo_bank_20\"\n//   }}];\n// }\n\n\n\n// \u2500\u2500 Helper functions \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\nconst parseMoney = (val) => {\n  if (val === null || val === undefined || val === '') return 0;\n  if (typeof val === 'number') return Math.round(val);\n  return parseInt(String(val).replace(/[$,\\s]/g, ''), 10) || 0;\n};\n\nconst parsePercent = (val) => {\n  if (val === null || val === undefined || val === '') return 0;\n  if (typeof val === 'number') return val > 1 ? val / 100 : val;\n  const cleaned = parseFloat(String(val).replace(/[%,\\s]/g, ''));\n  return isNaN(cleaned) ? 0 : cleaned / 100;\n};\n\nconst parseFloat2 = (val) => {\n  if (val === null || val === undefined || val === '') return 0;\n  if (typeof val === 'number') return val;\n  return parseFloat(String(val).replace(/[,\\s]/g, '')) || 0;\n};\n\n// \u2500\u2500 Listing price \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\nconst rawListingPrice = $('If').first().json.body.listPrice;\nconst cleanListingPrice = parseMoney(rawListingPrice);\n\n// \u2500\u2500 Normalize rows \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\nconst rows = $input.all().map(item => {\n  const r = item.json;\n  return {\n    row_number:       r.row_number,\n    \"Purchase Price\": parseMoney(r[\"Purchase Price\"]),\n    \"Down Payment\":   parsePercent(r[\"Down Payment\"]),\n    \"Rate\":           r[\"Rate\"],\n    \"Payment \":       r[\"Payment \"],\n    \"Points\":         parseFloat2(r[\"Points\"])\n  };\n});\n\n// \u2500\u2500 Find best match (ceiling \u2014 lowest tier at or above listing price) \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\nconst match = rows\n  .filter(r => r[\"Purchase Price\"] >= cleanListingPrice)\n  .sort((a, b) => a[\"Purchase Price\"] - b[\"Purchase Price\"])[0];\n\n// \u2500\u2500 Return result \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\nif (match) {\n  return [{ json: { ...match, category: \"jumbo_bank_20\" } }];\n} else {\n  return [{ json: {\n    row_number:       0,\n    \"Purchase Price\": 0,\n    \"Down Payment\":   0.2,\n    \"Rate\":           \"N/A\",\n    \"Payment \":       \"$0\",\n    \"Points\":         0,\n    category:         \"jumbo_bank_20\"\n  }}];\n}"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        272,
+        368
+      ],
+      "id": "e21ca136-aa1e-4975-b377-2a934b1a324d",
+      "name": "20% rates jumbo"
+    },
+    {
+      "parameters": {
+        "jsCode": "// \u2500\u2500 Helper functions \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\nconst parseMoney = (val) => {\n  if (val === null || val === undefined || val === '') return 0;\n  if (typeof val === 'number') return Math.round(val);\n  return parseInt(String(val).replace(/[$,\\s]/g, ''), 10) || 0;\n};\n\nconst parsePercent = (val) => {\n  if (val === null || val === undefined || val === '') return 0;\n  if (typeof val === 'number') return val > 1 ? val / 100 : val;\n  const cleaned = parseFloat(String(val).replace(/[%,\\s]/g, ''));\n  return isNaN(cleaned) ? 0 : cleaned / 100;\n};\n\nconst parseFloat2 = (val) => {\n  if (val === null || val === undefined || val === '') return 0;\n  if (typeof val === 'number') return val;\n  return parseFloat(String(val).replace(/[,\\s]/g, '')) || 0;\n};\n\n// \u2500\u2500 Listing price \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\nconst rawListingPrice = $('If').first().json.body.listPrice;\nconst cleanListingPrice = parseMoney(rawListingPrice);\n\n// \u2500\u2500 Normalize rows \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\nconst rows = $input.all().map(item => {\n  const r = item.json;\n  return {\n    row_number:       r.row_number,\n    \"Purchase Price\": parseMoney(r[\"Purchase Price\"]),\n    \"Down Payment\":   parsePercent(r[\"Down Payment\"]),\n    \"Rate\":           r[\"Rate\"],\n    \"Payment \":       r[\"Payment \"],\n    \"Points\":         parseFloat2(r[\"Points\"])\n  };\n});\n\n// \u2500\u2500 Find best match (ceiling \u2014 lowest tier at or above listing price) \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\nconst match = rows\n  .filter(r => r[\"Purchase Price\"] >= cleanListingPrice)\n  .sort((a, b) => a[\"Purchase Price\"] - b[\"Purchase Price\"])[0];\n\n// \u2500\u2500 Return result \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\nif (match) {\n  return [{ json: { ...match, category: \"jumbo_conv_20\" } }];\n} else {\n  return [{ json: {\n    row_number:       0,\n    \"Purchase Price\": 0,\n    \"Down Payment\":   0.2,\n    \"Rate\":           \"N/A\",\n    \"Payment \":       \"$0\",\n    \"Points\":         0,\n    category:         \"jumbo_conv_20\"\n  }}];\n}"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        272,
+        560
+      ],
+      "id": "ff683f4e-bdfd-484b-a88a-60619eb3cff0",
+      "name": "20% rates jumbo conv"
+    },
+    {
+      "parameters": {
+        "jsCode": "// \u2500\u2500 Helper functions \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\nconst parseMoney = (val) => {\n  if (val === null || val === undefined || val === '') return 0;\n  if (typeof val === 'number') return Math.round(val);\n  return parseInt(String(val).replace(/[$,\\s]/g, ''), 10) || 0;\n};\n\nconst parsePercent = (val) => {\n  if (val === null || val === undefined || val === '') return 0;\n  if (typeof val === 'number') return val > 1 ? val / 100 : val;\n  const cleaned = parseFloat(String(val).replace(/[%,\\s]/g, ''));\n  return isNaN(cleaned) ? 0 : cleaned / 100;\n};\n\nconst parseFloat2 = (val) => {\n  if (val === null || val === undefined || val === '') return 0;\n  if (typeof val === 'number') return val;\n  return parseFloat(String(val).replace(/[,\\s]/g, '')) || 0;\n};\n\n// \u2500\u2500 Listing price \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\nconst rawListingPrice = $('If').first().json.body.listPrice;\nconst cleanListingPrice = parseMoney(rawListingPrice);\n\n// \u2500\u2500 Normalize rows \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\nconst rows = $input.all().map(item => {\n  const r = item.json;\n  return {\n    row_number:       r.row_number,\n    \"Purchase Price\": parseMoney(r[\"Purchase Price\"]),\n    \"Down Payment\":   parsePercent(r[\"Down Payment\"]),\n    \"Rate\":           r[\"Rate\"],\n    \"Payment \":       r[\"Payment \"],\n    \"Points\":         parseFloat2(r[\"Points\"])\n  };\n});\n\n// \u2500\u2500 Find best match (ceiling \u2014 lowest tier at or above listing price) \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\nconst match = rows\n  .filter(r => r[\"Purchase Price\"] >= cleanListingPrice)\n  .sort((a, b) => a[\"Purchase Price\"] - b[\"Purchase Price\"])[0];\n\n// \u2500\u2500 Return result \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\nif (match) {\n  return [{ json: { ...match, category: \"jumbo_conv_25\" } }];\n} else {\n  return [{ json: {\n    row_number:       0,\n    \"Purchase Price\": 0,\n    \"Down Payment\":   0.25,\n    \"Rate\":           \"N/A\",\n    \"Payment \":       \"$0\",\n    \"Points\":         0,\n    category:         \"jumbo_conv_25\"\n  }}];\n}"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        272,
+        752
+      ],
+      "id": "cf1017b0-41b3-41aa-8fc1-6d23c82aca9c",
+      "name": "25% rates jumbo conv"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://hooks.slack.com/services/REDACTED",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"text\": \"\u2705 Flyer delivered for {{ $('Edit Fields2').item.json.address }}\",\n  \"blocks\": [\n    {\n      \"type\": \"header\",\n      \"text\": {\n        \"type\": \"plain_text\",\n        \"text\": \"\u2705 Flyer Delivered\"\n      }\n    },\n    {\n      \"type\": \"section\",\n      \"text\": {\n        \"type\": \"mrkdwn\",\n        \"text\": \"The open house flyer has been successfully sent to the agent for:\\n*{{ $('Edit Fields2').item.json.address }}*\"\n      }\n    },\n    {\n      \"type\": \"actions\",\n      \"elements\": [\n        {\n          \"type\": \"button\",\n          \"text\": {\n            \"type\": \"plain_text\",\n            \"text\": \"View Flyer 1\"\n          },\n          \"url\": \"{{ $('Edit Fields2').item.json.flyerUrl }}\"\n        },\n        {\n          \"type\": \"button\",\n          \"text\": {\n            \"type\": \"plain_text\",\n            \"text\": \"View Flyer 2\"\n          },\n          \"url\": \"{{ $('Edit Fields2').item.json.flyerUrl2 }}\"\n        },\n        {\n          \"type\": \"button\",\n          \"text\": {\n            \"type\": \"plain_text\",\n            \"text\": \"View Flyer 3\"\n          },\n          \"url\": \"{{ $('Edit Fields2').item.json.flyerUrl3 }}\"\n        }\n      ]\n    },\n    {\n      \"type\": \"context\",\n      \"elements\": [\n        {\n          \"type\": \"mrkdwn\",\n          \"text\": \"Automated Delivery Confirmation \u00b7 MLS Open House Flyer System\"\n        }\n      ]\n    }\n  ]\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        2288,
+        272
+      ],
+      "id": "1f60d8cc-f33b-43f2-bff3-d36a8f1add83",
+      "name": "Slack Notification for Flyer Delivery"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://hooks.slack.com/services/REDACTED",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\n  \"text\": \"\u2705 MLS Outreach Completed\",\n  \"blocks\": [\n    {\n      \"type\": \"header\",\n      \"text\": {\n        \"type\": \"plain_text\",\n        \"text\": \"\u2705 MLS Initial Outreach Completed\"\n      }\n    },\n    {\n      \"type\": \"section\",\n      \"text\": {\n        \"type\": \"mrkdwn\",\n        \"text\": \"The scraper has finished processing the current list of realtors and all initial outreach emails have been dispatched through the automation pipeline.\"\n      }\n    },\n    {\n      \"type\": \"section\",\n      \"text\": {\n        \"type\": \"mrkdwn\",\n        \"text\": \"No further action is required at this stage.\"\n      }\n    },\n    {\n      \"type\": \"context\",\n      \"elements\": [\n        {\n          \"type\": \"mrkdwn\",\n          \"text\": \"Sent automatically via n8n \u00b7 MLS Agent Outreach\"\n        }\n      ]\n    }\n  ]\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        272,
+        944
+      ],
+      "id": "7d09abf4-794e-4af8-939b-de4c62eb4895",
+      "name": "Slack Notification for Outreach Completion"
+    }
+  ],
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Get 3.5 rates",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Get 10% rates",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Get 20% rates",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Get 25% JUMBO Conv",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Get 20% JUMBO Conv",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Get 20% JUMBO",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "If2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields2": {
+      "main": [
+        [
+          {
+            "node": "If1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If1": {
+      "main": [
+        [
+          {
+            "node": "Generate HTML Email",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Stop and Error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get 3.5 rates": {
+      "main": [
+        [
+          {
+            "node": "3.5 rates",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get 10% rates": {
+      "main": [
+        [
+          {
+            "node": "10% rates",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get 20% rates": {
+      "main": [
+        [
+          {
+            "node": "20% rates",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "3.5 rates": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "10% rates": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "20% rates": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 2
+          }
+        ]
+      ]
+    },
+    "Merge": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript": {
+      "main": [
+        [
+          {
+            "node": "Generate Flyer",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Generate Flyer": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Generate HTML Email": {
+      "main": [
+        [
+          {
+            "node": "Send a transactional email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If2": {
+      "main": [
+        [
+          {
+            "node": "Notify Initial Outreach Completion",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Slack Notification for Outreach Completion",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send a transactional email": {
+      "main": [
+        [
+          {
+            "node": "Update Tag(OH FLYER) in GHL",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update Tag(OH FLYER) in GHL": {
+      "main": [
+        [
+          {
+            "node": "Notify Flyer Delivery",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Slack Notification for Flyer Delivery",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get 20% JUMBO": {
+      "main": [
+        [
+          {
+            "node": "20% rates jumbo",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get 20% JUMBO Conv": {
+      "main": [
+        [
+          {
+            "node": "20% rates jumbo conv",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get 25% JUMBO Conv": {
+      "main": [
+        [
+          {
+            "node": "25% rates jumbo conv",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "20% rates jumbo": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 3
+          }
+        ]
+      ]
+    },
+    "20% rates jumbo conv": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 4
+          }
+        ]
+      ]
+    },
+    "25% rates jumbo conv": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 5
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "active": true
+}

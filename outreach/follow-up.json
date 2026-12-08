@@ -1,0 +1,373 @@
+{
+  "name": "follow up",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -1088,
+        688
+      ],
+      "id": "6545882a-fe88-4c78-91ca-6e841c753e40",
+      "name": "When clicking \u2018Execute workflow\u2019"
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "SELECT *\nFROM openhouse.flyer_outreach\nWHERE DATE(created_at) = CURDATE() - INTERVAL 1 DAY\n  AND inbound_reply_received = 0\n  AND unsubscribed = 0\n  AND brevo_message_id IS NOT NULL\n  AND brevo_message_id <> ''\n  AND agent_email NOT IN ('inbox@example.com', 'inbox@example.com')",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.mySql",
+      "typeVersion": 2.5,
+      "position": [
+        -864,
+        688
+      ],
+      "id": "aebd11b4-082f-4965-82d3-4668547b4ca7",
+      "name": "Get yesterday outreach",
+      "credentials": {
+        "mySql": {
+          "id": "uMcS5bNlZTanl2Fx",
+          "name": "openhousemysqlcredentials"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [
+        -624,
+        688
+      ],
+      "id": "078380d6-1cc3-4774-859e-a04564ebff72",
+      "name": "Loop Over Items"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Same sender/signature list as initial outreach rotation.\n// Follow-up does NOT rotate: it looks up the original sender_email from MySQL.\nconst senders = [{\"email\": \"inbox@example.com\", \"signature\": \"<main style=\\\"font-family: Inter; font-size: 16px;\\\"><table style=\\\"font-family: Arial, sans-serif; font-size: 14px; color: #333;\\\"><tbody><tr><td colspan=\\\"1\\\" rowspan=\\\"1\\\" style=\\\"vertical-align: top; padding-right: 10px;\\\"><p class=\\\"custom-newline\\\" style=\\\"line-height: 1.5;padding-left: 0px!important;\\\"><img style=\\\"height: auto;width: 85px;border-radius: 50%;display: block;clear: both;\\\" src=\\\"https://example.com/avatar.png\\\" alt=\\\"Agent\\\" width=\\\"85\\\" title=\\\"Agent\\\"></p></td><td colspan=\\\"1\\\" rowspan=\\\"1\\\" style=\\\"vertical-align: top; padding-right: 15px; border-left: 2px solid #004080; padding-left: 15px;\\\"><p class=\\\"custom-newline\\\" style=\\\"line-height: 1.5;padding-left: 0px!important;margin: 0;font-weight: bold;font-size: 16px;color: #004080;\\\"><strong>Agent</strong></p><p class=\\\"custom-newline\\\" style=\\\"line-height: 1.5;padding-left: 0px!important;margin: 0;\\\">Marketing Associate</p><p class=\\\"custom-newline\\\" style=\\\"line-height: 1.5;padding-left: 0px!important;margin: 0;\\\">American RE Group</p><p class=\\\"custom-newline\\\" style=\\\"line-height: 1.5;padding-left: 0px!important;margin: 6px 0 0 0;\\\">E: <a target=\\\"_blank\\\" rel=\\\"noopener noreferrer nofollow\\\" href=\\\"mailto:inbox@example.com\\\">inbox@example.com</a></p><p class=\\\"custom-newline\\\" style=\\\"line-height: 1.5;padding-left: 0px!important;margin: 0;\\\">P: 888.900.5388 ext. 130</p><p class=\\\"custom-newline\\\" style=\\\"line-height: 1.5;padding-left: 0px!important;margin: 0;\\\">4929 Wilshire Blvd, 7th Floor<br>Los Angeles, CA 90010</p><p class=\\\"custom-newline\\\" style=\\\"line-height: 1.5;padding-left: 0px!important;margin: 0;\\\">Company NMLS #1524674</p></td><td colspan=\\\"1\\\" rowspan=\\\"1\\\" style=\\\"vertical-align: middle; padding-left: 15px; text-align: center;\\\"><p class=\\\"custom-newline\\\" style=\\\"line-height: 1.5;padding-left: 0px!important;\\\"><img style=\\\"height: auto;width: auto;display: block;border: none;max-height: 80px;clear: both;\\\" src=\\\"https://example.com/avatar.png\\\" alt=\\\"AREG Logo\\\" title=\\\"AREG Logo\\\"></p></td></tr></tbody></table></main>\"}, {\"email\": \"inbox@example.com\", \"signature\": \"<main style=\\\"font-family: Inter; font-size: 16px;\\\"><table style=\\\"font-family: Arial, sans-serif; font-size: 14px; color: #333;\\\"><tbody><tr><td colspan=\\\"1\\\" rowspan=\\\"1\\\" style=\\\"vertical-align: top; padding-right: 10px;\\\"><p class=\\\"custom-newline\\\" style=\\\"line-height: 1.5;padding-left: 0px!important;\\\"><img style=\\\"height: auto;width: 85px;border-radius: 50%;display: block;clear: both;\\\" src=\\\"https://example.com/avatar.png\\\" alt=\\\"Evelyn Losquadro\\\" width=\\\"85\\\" title=\\\"Evelyn Losquadro\\\"></p></td><td colspan=\\\"1\\\" rowspan=\\\"1\\\" style=\\\"vertical-align: top; padding-right: 15px; border-left: 2px solid #004080; padding-left: 15px;\\\"><p class=\\\"custom-newline\\\" style=\\\"line-height: 1.5;padding-left: 0px!important;margin: 0;font-weight: bold;font-size: 16px;color: #004080;\\\"><strong><span style=\\\"font-size: 16px; font-family: Arial, sans-serif; color: rgb(0, 64, 128)\\\">Evelyn Losquadro</span></strong></p><p class=\\\"custom-newline\\\" style=\\\"line-height: 1.5;padding-left: 0px!important;margin: 0;\\\"><span style=\\\"font-size: 15px; font-family: Arial, sans-serif; color: rgb(0, 0, 0)\\\">Marketing Associate</span></p><p class=\\\"custom-newline\\\" style=\\\"line-height: 1.5;padding-left: 0px!important;margin: 0;\\\">American RE Group</p><p class=\\\"custom-newline\\\" style=\\\"line-height: 1.5;padding-left: 0px!important;margin: 6px 0 0 0;\\\">E: <a target=\\\"_blank\\\" rel=\\\"noopener noreferrer nofollow\\\" href=\\\"mailto:inbox@example.com\\\">inbox@example.com</a></p><p class=\\\"custom-newline\\\" style=\\\"line-height: 1.5;padding-left: 0px!important;margin: 0;\\\">P: 888.900.5388 ext. 130</p><p class=\\\"custom-newline\\\" style=\\\"line-height: 1.5;padding-left: 0px!important;margin: 0;\\\">4929 Wilshire Blvd, 7th Floor<br>Los Angeles, CA 90010</p><p class=\\\"custom-newline\\\" style=\\\"line-height: 1.5;padding-left: 0px!important;margin: 0;\\\">Company NMLS #1524674</p></td><td colspan=\\\"1\\\" rowspan=\\\"1\\\" style=\\\"vertical-align: middle; padding-left: 15px; text-align: center;\\\"><p class=\\\"custom-newline\\\" style=\\\"line-height: 1.5;padding-left: 0px!important;\\\"><img style=\\\"height: auto;width: auto;display: block;border: none;max-height: 80px;clear: both;\\\" src=\\\"https://example.com/avatar.png\\\" alt=\\\"AREG Logo\\\" title=\\\"AREG Logo\\\"></p></td></tr></tbody></table></main>\"}, {\"email\": \"inbox@example.com\", \"signature\": \"<main style=\\\"font-family: Inter; font-size: 16px;\\\"><table style=\\\"font-family: Arial, sans-serif; font-size: 14px; color: #333;\\\"><tbody><tr><td colspan=\\\"1\\\" rowspan=\\\"1\\\" style=\\\"vertical-align: top; padding-right: 10px;\\\"><p class=\\\"custom-newline\\\" style=\\\"line-height: 1.5;padding-left: 0px!important;\\\"><img style=\\\"height: auto;width: 85px;border-radius: 50%;display: block;clear: both;\\\" src=\\\"https://example.com/avatar.png\\\" alt=\\\"Yana Driss\\\" width=\\\"85\\\" title=\\\"Yana Driss\\\"></p></td><td colspan=\\\"1\\\" rowspan=\\\"1\\\" style=\\\"vertical-align: top; padding-right: 15px; border-left: 2px solid #004080; padding-left: 15px;\\\"><p class=\\\"custom-newline\\\" style=\\\"line-height: 1.5;padding-left: 0px!important;margin: 0;font-weight: bold;font-size: 16px;color: #004080;\\\"><strong><span style=\\\"font-size: 16px; font-family: Arial, sans-serif; color: rgb(0, 64, 128)\\\">Yana Driss</span></strong></p><p class=\\\"custom-newline\\\" style=\\\"line-height: 1.5;padding-left: 0px!important;margin: 0;\\\"><span style=\\\"font-size: 15px; font-family: Arial, sans-serif; color: rgb(0, 0, 0)\\\">Marketing Associate</span></p><p class=\\\"custom-newline\\\" style=\\\"line-height: 1.5;padding-left: 0px!important;margin: 0;\\\">American RE Group</p><p class=\\\"custom-newline\\\" style=\\\"line-height: 1.5;padding-left: 0px!important;margin: 6px 0 0 0;\\\">E: <a target=\\\"_blank\\\" rel=\\\"noopener noreferrer nofollow\\\" href=\\\"mailto:inbox@example.com\\\">inbox@example.com</a></p><p class=\\\"custom-newline\\\" style=\\\"line-height: 1.5;padding-left: 0px!important;margin: 0;\\\">P: 888.900.5388 ext. 130</p><p class=\\\"custom-newline\\\" style=\\\"line-height: 1.5;padding-left: 0px!important;margin: 0;\\\">4929 Wilshire Blvd, 7th Floor<br>Los Angeles, CA 90010</p><p class=\\\"custom-newline\\\" style=\\\"line-height: 1.5;padding-left: 0px!important;margin: 0;\\\">Company NMLS #1524674</p></td><td colspan=\\\"1\\\" rowspan=\\\"1\\\" style=\\\"vertical-align: middle; padding-left: 15px; text-align: center;\\\"><p class=\\\"custom-newline\\\" style=\\\"line-height: 1.5;padding-left: 0px!important;\\\"><img style=\\\"height: auto;width: auto;display: block;border: none;max-height: 80px;clear: both;\\\" src=\\\"https://example.com/avatar.png\\\" alt=\\\"AREG Logo\\\" title=\\\"AREG Logo\\\"></p></td></tr></tbody></table></main>\"}, {\"email\": \"inbox@example.com\", \"signature\": \"<main style=\\\"font-family: Inter; font-size: 16px;\\\"><table style=\\\"font-family: Arial, sans-serif; font-size: 14px; color: #333;\\\"><tbody><tr><td colspan=\\\"1\\\" rowspan=\\\"1\\\" style=\\\"vertical-align: top; padding-right: 10px;\\\"><p class=\\\"custom-newline\\\" style=\\\"line-height: 1.5;padding-left: 0px!important;\\\"><img style=\\\"height: auto;width: 85px;border-radius: 50%;display: block;clear: both;\\\" src=\\\"https://example.com/avatar.png\\\" alt=\\\"Vanessa Ryan\\\" width=\\\"85\\\" title=\\\"Vanessa Ryan\\\"></p></td><td colspan=\\\"1\\\" rowspan=\\\"1\\\" style=\\\"vertical-align: top; padding-right: 15px; border-left: 2px solid #004080; padding-left: 15px;\\\"><p class=\\\"custom-newline\\\" style=\\\"line-height: 1.5;padding-left: 0px!important;margin: 0;font-weight: bold;font-size: 16px;color: #004080;\\\"><strong>Vanessa Ryan</strong></p><p class=\\\"custom-newline\\\" style=\\\"line-height: 1.5;padding-left: 0px!important;margin: 0;\\\">Marketing Associate</p><p class=\\\"custom-newline\\\" style=\\\"line-height: 1.5;padding-left: 0px!important;margin: 0;\\\">American RE Group</p><p class=\\\"custom-newline\\\" style=\\\"line-height: 1.5;padding-left: 0px!important;margin: 6px 0 0 0;\\\">E: <a target=\\\"_blank\\\" rel=\\\"noopener noreferrer nofollow\\\" href=\\\"mailto:inbox@example.com\\\">inbox@example.com</a></p><p class=\\\"custom-newline\\\" style=\\\"line-height: 1.5;padding-left: 0px!important;margin: 0;\\\">P: 888.900.5388 ext. 130</p><p class=\\\"custom-newline\\\" style=\\\"line-height: 1.5;padding-left: 0px!important;margin: 0;\\\">4929 Wilshire Blvd, 7th Floor<br>Los Angeles, CA 90010</p><p class=\\\"custom-newline\\\" style=\\\"line-height: 1.5;padding-left: 0px!important;margin: 0;\\\">Company NMLS #1524674</p></td><td colspan=\\\"1\\\" rowspan=\\\"1\\\" style=\\\"vertical-align: middle; padding-left: 15px; text-align: center;\\\"><p class=\\\"custom-newline\\\" style=\\\"line-height: 1.5;padding-left: 0px!important;\\\"><img style=\\\"height: auto;width: auto;display: block;border: none;max-height: 80px;clear: both;\\\" src=\\\"https://example.com/avatar.png\\\" alt=\\\"AREG Logo\\\" title=\\\"AREG Logo\\\"></p></td></tr></tbody></table></main>\"}, {\"email\": \"inbox@example.com\", \"signature\": \"<main style=\\\"font-family: Inter; font-size: 16px;\\\"><table style=\\\"font-family: Arial, sans-serif; font-size: 14px; color: #333;\\\"><tbody><tr><td colspan=\\\"1\\\" rowspan=\\\"1\\\" style=\\\"vertical-align: top; padding-right: 10px;\\\"><p class=\\\"custom-newline\\\" style=\\\"line-height: 1.5;padding-left: 0px!important;\\\"><img style=\\\"height: auto;width: 85px;border-radius: 50%;display: block;clear: both;\\\" src=\\\"https://example.com/avatar.png\\\" alt=\\\"Sidney Cruz\\\" width=\\\"85\\\" title=\\\"Sidney Cruz\\\"></p></td><td colspan=\\\"1\\\" rowspan=\\\"1\\\" style=\\\"vertical-align: top; padding-right: 15px; border-left: 2px solid #004080; padding-left: 15px;\\\"><p class=\\\"custom-newline\\\" style=\\\"line-height: 1.5;padding-left: 0px!important;margin: 0;font-weight: bold;font-size: 16px;color: #004080;\\\"><strong>Sidney Cruz</strong></p><p class=\\\"custom-newline\\\" style=\\\"line-height: 1.5;padding-left: 0px!important;margin: 0;\\\">Marketing Associate</p><p class=\\\"custom-newline\\\" style=\\\"line-height: 1.5;padding-left: 0px!important;margin: 0;\\\">American RE Group</p><p class=\\\"custom-newline\\\" style=\\\"line-height: 1.5;padding-left: 0px!important;margin: 6px 0 0 0;\\\">E: <a target=\\\"_blank\\\" rel=\\\"noopener noreferrer nofollow\\\" href=\\\"mailto:inbox@example.com\\\">inbox@example.com</a></p><p class=\\\"custom-newline\\\" style=\\\"line-height: 1.5;padding-left: 0px!important;margin: 0;\\\">P: 888.900.5388 ext. 130</p><p class=\\\"custom-newline\\\" style=\\\"line-height: 1.5;padding-left: 0px!important;margin: 0;\\\">4929 Wilshire Blvd, 7th Floor<br>Los Angeles, CA 90010</p><p class=\\\"custom-newline\\\" style=\\\"line-height: 1.5;padding-left: 0px!important;margin: 0;\\\">Company NMLS #1524674</p></td><td colspan=\\\"1\\\" rowspan=\\\"1\\\" style=\\\"vertical-align: middle; padding-left: 15px; text-align: center;\\\"><p class=\\\"custom-newline\\\" style=\\\"line-height: 1.5;padding-left: 0px!important;\\\"><img style=\\\"height: auto;width: auto;display: block;border: none;max-height: 80px;clear: both;\\\" src=\\\"https://example.com/avatar.png\\\" alt=\\\"AREG Logo\\\" title=\\\"AREG Logo\\\"></p></td></tr></tbody></table></main>\"}, {\"email\": \"inbox@example.com\", \"signature\": \"<main style=\\\"font-family: Inter; font-size: 16px;\\\"><table style=\\\"font-family: Arial, sans-serif; font-size: 14px; color: #333;\\\"><tbody><tr><td colspan=\\\"1\\\" rowspan=\\\"1\\\" style=\\\"vertical-align: top; padding-right: 10px;\\\"><p class=\\\"custom-newline\\\" style=\\\"line-height: 1.5;padding-left: 0px!important;\\\"><img style=\\\"height: auto;width: 85px;border-radius: 50%;display: block;clear: both;\\\" src=\\\"https://example.com/avatar.png\\\" alt=\\\"Sarah Bannon\\\" width=\\\"85\\\" title=\\\"Sarah Bannon\\\"></p></td><td colspan=\\\"1\\\" rowspan=\\\"1\\\" style=\\\"vertical-align: top; padding-right: 15px; border-left: 2px solid #004080; padding-left: 15px;\\\"><p class=\\\"custom-newline\\\" style=\\\"line-height: 1.5;padding-left: 0px!important;margin: 0;font-weight: bold;font-size: 16px;color: #004080;\\\"><strong>Sarah Bannon</strong></p><p class=\\\"custom-newline\\\" style=\\\"line-height: 1.5;padding-left: 0px!important;margin: 0;\\\"><span style=\\\"font-size: 15px; font-family: Arial, sans-serif; color: rgb(0, 0, 0)\\\">Marketing Associate</span></p><p class=\\\"custom-newline\\\" style=\\\"line-height: 1.5;padding-left: 0px!important;margin: 0;\\\">American RE Group</p><p class=\\\"custom-newline\\\" style=\\\"line-height: 1.5;padding-left: 0px!important;margin: 6px 0 0 0;\\\">E: <a target=\\\"_blank\\\" rel=\\\"noopener noreferrer nofollow\\\" href=\\\"mailto:inbox@example.com\\\">inbox@example.com</a></p><p class=\\\"custom-newline\\\" style=\\\"line-height: 1.5;padding-left: 0px!important;margin: 0;\\\">P: 888.900.5388 ext. 130</p><p class=\\\"custom-newline\\\" style=\\\"line-height: 1.5;padding-left: 0px!important;margin: 0;\\\">4929 Wilshire Blvd, 7th Floor<br>Los Angeles, CA 90010</p><p class=\\\"custom-newline\\\" style=\\\"line-height: 1.5;padding-left: 0px!important;margin: 0;\\\">Company NMLS #1524674</p></td><td colspan=\\\"1\\\" rowspan=\\\"1\\\" style=\\\"vertical-align: middle; padding-left: 15px; text-align: center;\\\"><p class=\\\"custom-newline\\\" style=\\\"line-height: 1.5;padding-left: 0px!important;\\\"><img style=\\\"height: auto;width: auto;display: block;border: none;max-height: 80px;clear: both;\\\" src=\\\"https://example.com/avatar.png\\\" alt=\\\"AREG Logo\\\" title=\\\"AREG Logo\\\"></p></td></tr></tbody></table></main>\"}, {\"email\": \"inbox@example.com\", \"signature\": \"<main style=\\\"font-family: Inter; font-size: 16px;\\\"><table style=\\\"font-family: Arial, sans-serif; font-size: 14px; color: #333;\\\"><tbody><tr><td colspan=\\\"1\\\" rowspan=\\\"1\\\" style=\\\"vertical-align: top; padding-right: 10px;\\\"><p class=\\\"custom-newline\\\" style=\\\"line-height: 1.5;padding-left: 0px!important;\\\"><img style=\\\"height: auto;width: 85px;border-radius: 50%;display: block;clear: both;\\\" src=\\\"https://example.com/avatar.png\\\" alt=\\\"Stacy Pearsall\\\" width=\\\"85\\\" title=\\\"Stacy Pearsall\\\"></p></td><td colspan=\\\"1\\\" rowspan=\\\"1\\\" style=\\\"vertical-align: top; padding-right: 15px; border-left: 2px solid #004080; padding-left: 15px;\\\"><p class=\\\"custom-newline\\\" style=\\\"line-height: 1.5;padding-left: 0px!important;margin: 0;font-weight: bold;font-size: 16px;color: #004080;\\\"><strong>Stacy Pearsall</strong></p><p class=\\\"custom-newline\\\" style=\\\"line-height: 1.5;padding-left: 0px!important;margin: 0;\\\"><span style=\\\"font-size: 15px; font-family: Arial, sans-serif; color: rgb(0, 0, 0)\\\">Marketing Associate</span></p><p class=\\\"custom-newline\\\" style=\\\"line-height: 1.5;padding-left: 0px!important;margin: 0;\\\">American RE Group</p><p class=\\\"custom-newline\\\" style=\\\"line-height: 1.5;padding-left: 0px!important;margin: 6px 0 0 0;\\\">E: <a target=\\\"_blank\\\" rel=\\\"noopener noreferrer nofollow\\\" href=\\\"mailto:inbox@example.com\\\">inbox@example.com</a></p><p class=\\\"custom-newline\\\" style=\\\"line-height: 1.5;padding-left: 0px!important;margin: 0;\\\">P: 888.900.5388 ext. 130</p><p class=\\\"custom-newline\\\" style=\\\"line-height: 1.5;padding-left: 0px!important;margin: 0;\\\">4929 Wilshire Blvd, 7th Floor<br>Los Angeles, CA 90010</p><p class=\\\"custom-newline\\\" style=\\\"line-height: 1.5;padding-left: 0px!important;margin: 0;\\\">Company NMLS #1524674</p></td><td colspan=\\\"1\\\" rowspan=\\\"1\\\" style=\\\"vertical-align: middle; padding-left: 15px; text-align: center;\\\"><p class=\\\"custom-newline\\\" style=\\\"line-height: 1.5;padding-left: 0px!important;\\\"><img style=\\\"height: auto;width: auto;display: block;border: none;max-height: 80px;clear: both;\\\" src=\\\"https://example.com/avatar.png\\\" alt=\\\"AREG Logo\\\" title=\\\"AREG Logo\\\"></p></td></tr></tbody></table></main>\"}, {\"email\": \"inbox@example.com\", \"signature\": \"<main style=\\\"font-family: Inter; font-size: 16px;\\\"><table style=\\\"font-family: Arial, sans-serif; font-size: 14px; color: #333;\\\"><tbody><tr><td colspan=\\\"1\\\" rowspan=\\\"1\\\" style=\\\"vertical-align: top; padding-right: 10px;\\\"><p class=\\\"custom-newline\\\" style=\\\"line-height: 1.5;padding-left: 0px!important;\\\"><img style=\\\"height: auto;width: 85px;border-radius: 50%;display: block;clear: both;\\\" src=\\\"https://storage.googleapis.com/msgsndr/ltxGum94dRfwKr5dJHhC/media/69160f2cc48ef37018c58e2a.png\\\" alt=\\\"Brooke Martinez\\\" width=\\\"85\\\" title=\\\"Brooke Martinez\\\"></p></td><td colspan=\\\"1\\\" rowspan=\\\"1\\\" style=\\\"vertical-align: top; padding-right: 15px; border-left: 2px solid #004080; padding-left: 15px;\\\"><p class=\\\"custom-newline\\\" style=\\\"line-height: 1.5;padding-left: 0px!important;margin: 0;font-weight: bold;font-size: 16px;color: #004080;\\\"><strong>Brooke Martinez</strong></p><p class=\\\"custom-newline\\\" style=\\\"line-height: 1.5;padding-left: 0px!important;margin: 0;\\\">Account Executive</p><p class=\\\"custom-newline\\\" style=\\\"line-height: 1.5;padding-left: 0px!important;margin: 0;\\\">American RE Group</p><p class=\\\"custom-newline\\\" style=\\\"line-height: 1.5;padding-left: 0px!important;margin: 6px 0 0 0;\\\">E: <a target=\\\"_blank\\\" rel=\\\"noopener noreferrer nofollow\\\" href=\\\"mailto:inbox@example.com\\\">inbox@example.com</a></p><p class=\\\"custom-newline\\\" style=\\\"line-height: 1.5;padding-left: 0px!important;margin: 0;\\\">P: 888.900.5388 ext.126</p><p class=\\\"custom-newline\\\" style=\\\"line-height: 1.5;padding-left: 0px!important;margin: 0;\\\">4929 Wilshire Blvd, 7th Floor<br>Los Angeles, CA 90010</p><p class=\\\"custom-newline\\\" style=\\\"line-height: 1.5;padding-left: 0px!important;margin: 0;\\\">Company NMLS #1524674</p></td><td colspan=\\\"1\\\" rowspan=\\\"1\\\" style=\\\"vertical-align: middle; padding-left: 15px; text-align: center;\\\"><p class=\\\"custom-newline\\\" style=\\\"line-height: 1.5;padding-left: 0px!important;\\\"><img style=\\\"height: auto;width: auto;display: block;border: none;max-height: 80px;clear: both;\\\" src=\\\"https://example.com/avatar.png\\\" alt=\\\"AREG Logo\\\" title=\\\"AREG Logo\\\"></p></td></tr></tbody></table></main>\"}, {\"email\": \"inbox@example.com\", \"signature\": \"<main style=\\\"font-family: Inter; font-size: 16px;\\\"><table style=\\\"font-family: Arial, sans-serif; font-size: 14px; color: #333;\\\"><tbody><tr><td colspan=\\\"1\\\" rowspan=\\\"1\\\" style=\\\"vertical-align: top; padding-right: 10px;\\\"><p class=\\\"custom-newline\\\" style=\\\"line-height: 1.5;padding-left: 0px!important;margin: 0;\\\"><img style=\\\"height: auto;width: 85px;border-radius: 50%;display: block;clear: both;\\\" src=\\\"https://example.com/avatar.png\\\" alt=\\\"John Birman\\\" width=\\\"85\\\" title=\\\"John Birman\\\"></p></td><td colspan=\\\"1\\\" rowspan=\\\"1\\\" style=\\\"vertical-align: top; padding-right: 15px; border-left: 2px solid #004080; padding-left: 15px;\\\"><p class=\\\"custom-newline\\\" style=\\\"line-height: 1.5;padding-left: 0px!important;margin: 0;font-weight: bold;font-size: 16px;color: #004080;\\\"><strong>John Birman</strong></p><p class=\\\"custom-newline\\\" style=\\\"line-height: 1.5;padding-left: 0px!important;margin: 0;\\\">Account Executive</p><p class=\\\"custom-newline\\\" style=\\\"line-height: 1.5;padding-left: 0px!important;margin: 0;\\\">American RE Group</p><p class=\\\"custom-newline\\\" style=\\\"line-height: 1.5;padding-left: 0px!important;margin: 6px 0 0 0;\\\">E: <a target=\\\"_blank\\\" rel=\\\"noopener noreferrer nofollow\\\" href=\\\"mailto:inbox@example.com\\\">inbox@example.com</a></p><p class=\\\"custom-newline\\\" style=\\\"line-height: 1.5;padding-left: 0px!important;margin: 0;\\\">P: 888.900.5388 ext.118</p><p class=\\\"custom-newline\\\" style=\\\"line-height: 1.5;padding-left: 0px!important;margin: 0;\\\">4929 Wilshire Blvd, 7th Floor<br>Los Angeles, CA 90010</p><p class=\\\"custom-newline\\\" style=\\\"line-height: 1.5;padding-left: 0px!important;margin: 0;\\\">Company NMLS #1524674</p></td><td colspan=\\\"1\\\" rowspan=\\\"1\\\" style=\\\"vertical-align: middle; padding-left: 15px; text-align: center;\\\"><p class=\\\"custom-newline\\\" style=\\\"line-height: 1.5;padding-left: 0px!important;margin: 0;\\\"><img style=\\\"height: auto;width: auto;display: block;border: none;max-height: 80px;clear: both;\\\" src=\\\"https://example.com/avatar.png\\\" alt=\\\"AREG Logo\\\" title=\\\"AREG Logo\\\"></p></td></tr></tbody></table></main>\"}];\nconst SENDER_NAMES = {\"inbox@example.com\": \"Agent\", \"inbox@example.com\": \"Evelyn Losquadro\", \"inbox@example.com\": \"Yana Driss\", \"inbox@example.com\": \"Vanessa Ryan\", \"inbox@example.com\": \"Sidney Cruz\", \"inbox@example.com\": \"Sarah Bannon\", \"inbox@example.com\": \"Stacy Pearsall\", \"inbox@example.com\": \"Brooke Martinez\", \"inbox@example.com\": \"John Birman\"};\n\nfunction esc(value) {\n  return String(value || '')\n    .replace(/&/g, '&amp;')\n    .replace(/</g, '&lt;')\n    .replace(/>/g, '&gt;')\n    .replace(/\"/g, '&quot;');\n}\n\nconst row = $input.item.json;\nconst first = String(row.agent_first_name || 'there').trim() || 'there';\nconst last = String(row.agent_last_name || '').trim();\nconst address = String(row.address || 'your listing').trim();\nconst listingId = String(row.listing_id || 'unknown').trim() || 'unknown';\nconst mls = String(row.mls || '').trim().toLowerCase();\nconst senderEmail = String(row.sender_email || '').trim().toLowerCase();\nconst agentEmail = String(row.agent_email || '').trim();\nconst subject = String(row.subject || '').trim();\nconst messageId = String(row.brevo_message_id || '').trim();\nconst sender = senders.find((s) => String(s.email || '').toLowerCase() === senderEmail);\nconst senderName = SENDER_NAMES[senderEmail] || 'AREG Mortgage';\nconst signature = sender ? sender.signature : '';\nconst canSend = Boolean(agentEmail && sender && subject && messageId && signature);\nconst followupTag = mls === 'stellar' ? 'mls-followup-stellar' : 'mls-followup-crmls';\n\nconst followupLineByMls = {\n  stellar: `Quick follow-up on ${esc(address)}: the one-page flyer with estimated monthly payments at 3.5% down, 10% down, and 20% down is still ready. Free from AREG Mortgage, no obligation.`,\n  crmls: `The buyer flyer for ${esc(address)} is still done: estimated monthly payments with 3.5% down, 10% down, and 20% down. Free from AREG Mortgage, no obligation.`,\n  miami: `The buyer flyer for ${esc(address)} is still done: estimated monthly payments with 3.5% down, 10% down, and 20% down. It is a one-page flyer for your buyers. Free from AREG Mortgage, no obligation.`,\n  beaches: `The payment breakdown for ${esc(address)} is still ready: estimated monthly payments at 3.5% down, 10% down, and 20% down. Free from AREG Mortgage, no obligation.`,\n  'mls-beaches': `The payment breakdown for ${esc(address)} is still ready: estimated monthly payments at 3.5% down, 10% down, and 20% down. Free from AREG Mortgage, no obligation.`,\n};\nconst followupAsk = mls === 'stellar' ? 'Should I send it this Friday?' : 'Want me to send it over this Friday?';\nconst followupLine = followupLineByMls[mls] || followupLineByMls.crmls;\n\nconst htmlEmail = `<!DOCTYPE html>\n<html>\n<body style=\"margin:0; padding:20px; font-family: Arial, sans-serif; color:#333; line-height:1.6;\">\n  <p style=\"font-size:16px; margin-top:0;\">Hey ${esc(first)},</p>\n  <p style=\"font-size:15px;\">${followupLine}</p>\n  <p style=\"font-size:15px;\">${followupAsk}</p>\n  <div style=\"height:25px;\"></div>\n  ${signature}\n  <p style=\"font-size:12px; color:#888;\">\n    Don\u2019t want these emails?\n    <a href=\"{{ unsubscribe }}\">Unsubscribe</a>\n  </p>\n  <div style=\"display:none !important; visibility:hidden; mso-hide:all; font-size:1px; color:#ffffff; line-height:1px; max-height:0px; max-width:0px; opacity:0; overflow:hidden;\">\n    ID_START_${esc(listingId)}_ID_END\n  </div>\n  <div style=\"display:none !important; visibility:hidden; mso-hide:all; font-size:1px; color:#ffffff; line-height:1px; max-height:0px; max-width:0px; opacity:0; overflow:hidden;\">\n    MLS_START_${esc(mls || 'unknown')}_MLS_END\n  </div>\n</body>\n</html>`;\n\nconst brevoPayload = {\n  sender: { email: senderEmail, name: senderName },\n  to: [{ email: agentEmail, name: `${first} ${last}`.trim() }],\n  replyTo: { email: senderEmail, name: senderName },\n  subject,\n  htmlContent: htmlEmail,\n  tags: [followupTag],\n  headers: {\n    'In-Reply-To': messageId,\n    'References': messageId,\n  },\n};\n\nreturn {\n  json: {\n    ...row,\n    agentEmail,\n    agentName: `${first} ${last}`.trim(),\n    senderEmail,\n    senderName,\n    subject,\n    htmlEmail,\n    messageId,\n    followupTag,\n    canSend,\n    brevoPayload,\n  },\n};\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -384,
+        848
+      ],
+      "id": "b8fdfeaf-08e9-4afa-96b2-86d3c95699ac",
+      "name": "Prepare follow-up email"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "can-send-followup",
+              "leftValue": "={{ $json.canSend }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        -160,
+        864
+      ],
+      "id": "6ba7a41a-8163-4478-8770-2f7e6b9257cf",
+      "name": "Can send follow-up?"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.brevo.com/v3/smtp/email",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "sendInBlueApi",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "accept",
+              "value": "application/json"
+            },
+            {
+              "name": "content-type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json.brevoPayload) }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        48,
+        800
+      ],
+      "id": "60b645f0-74d6-40df-af13-78f7ea2567d6",
+      "name": "Send follow-up via Brevo",
+      "retryOnFail": true,
+      "maxTries": 2,
+      "waitBetweenTries": 3000,
+      "credentials": {
+        "sendInBlueApi": {
+          "id": "sTSg0kU6aaTXUlys",
+          "name": "Brevo account"
+        }
+      },
+      "continueOnFail": true
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "SELECT mls, COUNT(*) AS followups\nFROM openhouse.flyer_outreach\nWHERE DATE(created_at) = CURDATE() - INTERVAL 1 DAY\n  AND inbound_reply_received = 0\n  AND unsubscribed = 0\nGROUP BY mls;",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.mySql",
+      "typeVersion": 2.5,
+      "position": [
+        -384,
+        496
+      ],
+      "id": "87db78a8-c151-4973-bdc6-6da12f89ffac",
+      "name": "Follow-up report counts",
+      "executeOnce": true,
+      "credentials": {
+        "mySql": {
+          "id": "uMcS5bNlZTanl2Fx",
+          "name": "openhousemysqlcredentials"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const rows = $input.all().map((item) => item.json || {});\nconst counts = { crmls: 0, stellar: 0, other: 0 };\n\nfor (const row of rows) {\n  const mls = String(row.mls || '').toLowerCase();\n  const n = Number(row.followups || 0);\n  if (!n) continue;\n  if (mls === 'crmls') counts.crmls += n;\n  else if (mls === 'stellar' || mls === 'florida') counts.stellar += n;\n  else counts.other += n;\n}\n\nconst total = counts.crmls + counts.stellar + counts.other;\nconst now = new Date();\nconst today = now.toISOString().slice(0, 10);\nconst yesterdayDate = new Date(now.getTime() - 24 * 60 * 60 * 1000);\nconst yesterday = yesterdayDate.toISOString().slice(0, 10);\n\nconst subject = `Open House Follow-up Report | California ${counts.crmls} \u00b7 Florida ${counts.stellar} | ${today}`;\n\nconst htmlEmail = `<!DOCTYPE html>\n<html>\n<body style=\"margin:0;padding:0;background:#f4f6f8;font-family:Arial,Helvetica,sans-serif;\">\n  <table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" style=\"background:#f4f6f8;padding:24px 12px;\">\n    <tr>\n      <td align=\"center\">\n        <table role=\"presentation\" width=\"640\" cellpadding=\"0\" cellspacing=\"0\" style=\"max-width:640px;background:#ffffff;border-radius:8px;overflow:hidden;border:1px solid #e5e9ef;\">\n          <tr>\n            <td style=\"background:#004080;color:#ffffff;padding:22px 28px;\">\n              <div style=\"font-size:20px;font-weight:bold;letter-spacing:.2px;\">Open House Follow-up Report</div>\n              <div style=\"font-size:13px;opacity:.9;margin-top:6px;\">Follow-ups queued for yesterday's outreach</div>\n            </td>\n          </tr>\n          <tr>\n            <td style=\"padding:24px 28px 8px 28px;color:#333;\">\n              <p style=\"margin:0 0 16px 0;font-size:14px;line-height:1.6;\">\n                Outreach date: <strong>${yesterday}</strong><br>\n                Follow-up date: <strong>${today}</strong>\n              </p>\n              <table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" style=\"border-collapse:collapse;\">\n                <tr>\n                  <td style=\"width:50%;padding:0 6px 12px 0;\">\n                    <table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" style=\"background:#f7f9fc;border:1px solid #e5e9ef;border-radius:6px;\">\n                      <tr>\n                        <td style=\"padding:16px 18px;\">\n                          <div style=\"font-size:12px;color:#667085;text-transform:uppercase;letter-spacing:.4px;\">CRMLS</div>\n                          <div style=\"font-size:28px;font-weight:bold;color:#004080;margin-top:6px;\">${counts.crmls}</div>\n                          <div style=\"font-size:12px;color:#667085;margin-top:4px;\">California follow-ups</div>\n                        </td>\n                      </tr>\n                    </table>\n                  </td>\n                  <td style=\"width:50%;padding:0 0 12px 6px;\">\n                    <table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" style=\"background:#f7f9fc;border:1px solid #e5e9ef;border-radius:6px;\">\n                      <tr>\n                        <td style=\"padding:16px 18px;\">\n                          <div style=\"font-size:12px;color:#667085;text-transform:uppercase;letter-spacing:.4px;\">Stellar</div>\n                          <div style=\"font-size:28px;font-weight:bold;color:#004080;margin-top:6px;\">${counts.stellar}</div>\n                          <div style=\"font-size:12px;color:#667085;margin-top:4px;\">Florida follow-ups</div>\n                        </td>\n                      </tr>\n                    </table>\n                  </td>\n                </tr>\n              </table>\n              <table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" style=\"margin-top:4px;background:#004080;border-radius:6px;\">\n                <tr>\n                  <td style=\"padding:16px 18px;color:#ffffff;\">\n                    <div style=\"font-size:12px;opacity:.85;text-transform:uppercase;letter-spacing:.4px;\">Total follow-ups</div>\n                    <div style=\"font-size:26px;font-weight:bold;margin-top:4px;\">${total}</div>\n                  </td>\n                </tr>\n              </table>\n              <p style=\"margin:18px 0 0 0;font-size:12px;color:#667085;line-height:1.5;\">\n                Counts include yesterday's outreach rows that were not unsubscribed and had no inbound reply.\n                ${counts.other ? `<br>Unmapped MLS rows: ${counts.other}` : ''}\n              </p>\n            </td>\n          </tr>\n          <tr>\n            <td style=\"padding:0 28px 24px 28px;font-size:11px;color:#98a2b3;\">\n              AREG Open House Flyers \u00b7 generated ${now.toISOString()}\n            </td>\n          </tr>\n        </table>\n      </td>\n    </tr>\n  </table>\n</body>\n</html>`;\n\nreturn [{\n  json: {\n    subject,\n    htmlEmail,\n    crmls: counts.crmls,\n    florida: counts.stellar,\n    other: counts.other,\n    total,\n    outreachDate: yesterday,\n    followupDate: today,\n  },\n}];\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -144,
+        496
+      ],
+      "id": "33b809c5-8155-429a-9a18-201eba4d43a5",
+      "name": "Build report HTML"
+    },
+    {
+      "parameters": {
+        "content": "## Threading as message 2\n\nBrevo's native email node cannot set headers.\nThis HTTP node sends:\n\n- **Subject:** original outreach subject\n- **In-Reply-To:** `brevo_message_id`\n- **References:** `brevo_message_id`\n- **From:** same `sender_email` + signature",
+        "height": 240,
+        "width": 320,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -880,
+        288
+      ],
+      "id": "0170c110-037f-4a08-ac8b-2c96208850df",
+      "name": "Threading note"
+    },
+    {
+      "parameters": {
+        "sendTo": "inbox@example.com, inbox@example.com",
+        "subject": "={{ $json.subject }}",
+        "message": "={{ $json.htmlEmail }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        80,
+        496
+      ],
+      "id": "bd75039b-7bcf-4ed1-85f0-a24c9165aa73",
+      "name": "Send a message",
+      "webhookId": "0deabd5b-17ef-4881-af94-adfe8776972c",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "PTQoSkcwHT2o5k1F",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "amount": 0.5
+      },
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        272,
+        832
+      ],
+      "id": "463c599a-f5ca-4e58-8309-435318e30067",
+      "name": "Wait",
+      "webhookId": "508729c9-38df-4fa7-bdb5-7ebcfdab1a7d"
+    },
+    {
+      "parameters": {
+        "amount": 0.5
+      },
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        48,
+        960
+      ],
+      "id": "95a03764-d720-457f-ba9b-74e0fc7e7f46",
+      "name": "Wait1",
+      "webhookId": "c9be6383-2602-4782-a16c-996d135fb6e8"
+    }
+  ],
+  "connections": {
+    "When clicking \u2018Execute workflow\u2019": {
+      "main": [
+        [
+          {
+            "node": "Get yesterday outreach",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get yesterday outreach": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Loop Over Items": {
+      "main": [
+        [
+          {
+            "node": "Follow-up report counts",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Prepare follow-up email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare follow-up email": {
+      "main": [
+        [
+          {
+            "node": "Can send follow-up?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Can send follow-up?": {
+      "main": [
+        [
+          {
+            "node": "Send follow-up via Brevo",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Wait1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Follow-up report counts": {
+      "main": [
+        [
+          {
+            "node": "Build report HTML",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send follow-up via Brevo": {
+      "main": [
+        [
+          {
+            "node": "Wait",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build report HTML": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait1": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "active": true
+}

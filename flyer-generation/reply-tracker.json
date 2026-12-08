@@ -1,0 +1,1412 @@
+{
+  "name": "reply tracker",
+  "nodes": [
+    {
+      "parameters": {
+        "jsCode": "// 1. Build sources\nconst textPlain = $json.textPlain || \"\";\nconst textHtml = $json.textHtml || \"\";\nconst markerSearchBody = textHtml + \"\\n\" + textPlain; // hidden markers usually only survive in html\nconst emailBody = textPlain || textHtml; // human-readable reply text\nconst subject = $json.subject || \"\";\n\n// 2. Extract Listing ID \u2014 PRIORITY 1: subject line, after the last \"|\"\n// e.g. \"Quick idea for your open house 777 3RD AVENUE N Unit #1603, ST PETERSBURG, Florida 33701 | TB8471038\"\nconst extractListingIdFromSubject = (subj) => {\n  if (!subj.includes(\"|\")) return null;\n  const parts = subj.split(\"|\");\n  const candidate = parts[parts.length - 1].trim();\n  // basic sanity check: non-empty, alphanumeric-ish (letters/numbers/dashes, no spaces)\n  if (candidate && /^[\\w\\d-]+$/.test(candidate)) {\n    return candidate;\n  }\n  return null;\n};\n\n// 2b. PRIORITY 2: hidden marker in email body (ID_START_..._ID_END)\nconst extractListingIdFromBody = (body) => {\n  const idRegex = /ID_START_([\\w\\d]+)_ID_END/;\n  const match = body.match(idRegex);\n  return match ? match[1] : null;\n};\n\nconst idFromSubject = extractListingIdFromSubject(subject);\nconst idFromBody = idFromSubject ? null : extractListingIdFromBody(markerSearchBody); // only check body if subject failed\nconst listingId = idFromSubject || idFromBody || \"not_found\";\nconst listingIdSource = idFromSubject ? \"subject\" : (idFromBody ? \"body\" : \"none\");\n\n// 3. Extract MLS \u2014 from body marker\nconst mlsRegex = /MLS_START_([A-Za-z0-9_-]+)_MLS_END/;\nconst mlsMatch = markerSearchBody.match(mlsRegex);\nconst mlsValue = mlsMatch ? mlsMatch[1] : \"unknown\";\n\n// 4. Clean reply for UI/Database \u2014 from the readable body only\nconst replyLines = emailBody.split(/(On\\s.*wrote:|From:.*|---Original Message---)/i);\nconst cleanReply = replyLines[0].trim();\n\n// 5. Extract Emails\nconst extractEmail = (str) => {\n  if (!str) return \"not_found\";\n  const match = str.match(/([a-zA-Z0-9._-]+@[a-zA-Z0-9._-]+\\.[a-zA-Z0-9._-]+)/);\n  return match ? match[1] : str;\n};\n\n// 6. Clean up Subject line (Removes 'Re:'/'Fwd:' prefixes)\nconst cleanSubject = subject ? subject.replace(/^(Re|Fwd):\\s*/i, '').trim() : \"No Subject\";\n\nreturn {\n  listing_id: listingId,\n  mls: mlsValue,\n  is_stellar: mlsValue.toLowerCase() === \"stellar\", // Florida flag\n  is_mls_beaches: [\"mls-beaches\", \"beaches\"].includes(mlsValue.toLowerCase()), // MLS-Beaches flag\n  is_miami: mlsValue.toLowerCase() === \"miami\",\n  reply_content: cleanReply,\n  sender_email: extractEmail($json.from),\n  receiver_email: extractEmail($json.to),\n  sender_full: $json.from,\n  receiver_full: $json.to,\n  email_subject: $json.subject || \"No Subject\",\n  clean_subject: cleanSubject,\n  email_date: $json.date || \"No Date Received\",\n  // Debug fields\n  debug_id_found: listingId !== \"not_found\",\n  debug_id_source: listingIdSource, // \"subject\" | \"body\" | \"none\"\n  debug_mls_found: !!mlsMatch\n};"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -864,
+        560
+      ],
+      "id": "274934f3-2a17-41e2-854d-5a51aa1f8e33",
+      "name": "Extract Data from Email Content"
+    },
+    {
+      "parameters": {
+        "errorMessage": "Listing ID missing or Negative Sentiment"
+      },
+      "type": "n8n-nodes-base.stopAndError",
+      "typeVersion": 1,
+      "position": [
+        1056,
+        1040
+      ],
+      "id": "b5a133c8-3363-4132-8cf7-fe016e06c7b0",
+      "name": "Stop and Error"
+    },
+    {
+      "parameters": {
+        "jsCode": "return [\n  {\n    json: {\n      listing_id: $json.listing_id,\n      reply_content: $json.reply_content,\n      sender_email: $json.sender_email,\n      receiver_email: $json.receiver_email,\n      sender_full: $json.sender_full,\n      receiver_full: $json.receiver_full,\n      email_subject: $json.email_subject,\n      email_date: $json.email_date,\n      sentiment: $json.sentiment\n    }\n  }\n];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        608,
+        656
+      ],
+      "id": "4d9fb37d-b4ac-49c2-be11-104e5b280b75",
+      "name": "Set Node"
+    },
+    {
+      "parameters": {
+        "values": {
+          "string": [
+            {
+              "name": "listing_id",
+              "value": "={{ $json.listing_id }}"
+            },
+            {
+              "name": "reply_content",
+              "value": "={{ $json.reply_content }}"
+            },
+            {
+              "name": "sender_email",
+              "value": "={{ $json.sender_email }}"
+            },
+            {
+              "name": "receiver_email",
+              "value": "={{ $json.receiver_email }}"
+            },
+            {
+              "name": "sender_full",
+              "value": "={{ $json.sender_full }}"
+            },
+            {
+              "name": "receiver_full",
+              "value": "={{ $json.receiver_full }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "c540dba9-a993-47f8-9bd0-85373c693abb",
+      "name": "Edit Me: Email Data",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 2,
+      "position": [
+        832,
+        656
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "fromJson",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.extractFromFile",
+      "typeVersion": 1.1,
+      "position": [
+        1280,
+        656
+      ],
+      "id": "3f608c0e-2642-4967-9cb8-c3a8f918ee04",
+      "name": "Extract from File",
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "fileSelector": "/files/flyer_replies.json",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.readWriteFile",
+      "typeVersion": 1.1,
+      "position": [
+        1056,
+        656
+      ],
+      "id": "0f98f0e9-297b-40c0-a0a6-5341e218549f",
+      "name": "Read/Write Files from Disk",
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "jsCode": "// 1. Get the new reply data\nconst newReply = $node[\"Edit Me: Email Data\"].json;\n\n// 2. Extract existing items using the Regex (to keep it clean)\nconst fileInput = $items(\"Extract from File\");\nlet existingItems = [];\n\nif (fileInput.length > 0) {\n  const rawString = JSON.stringify(fileInput[0].json);\n  const regex = /{[^{}]*\"listing_id\"[^{}]*}/g;\n  const matches = rawString.match(regex);\n  if (matches) {\n    existingItems = matches.map(m => JSON.parse(m));\n  }\n}\n\n// 3. Filter and Merge\nexistingItems = existingItems.filter(item => item && item.listing_id);\nconst index = existingItems.findIndex(item => item.listing_id === newReply.listing_id);\n\nif (index > -1) {\n  existingItems[index] = newReply;\n} else {\n  existingItems.push(newReply);\n}\n\n// 4. THE SIMPLIFIER: Return as individual n8n items\n// This removes the { \"data\": [...] } wrapper entirely for the UI\nreturn existingItems.map(item => {\n  return { json: item };\n});"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1504,
+        656
+      ],
+      "id": "7f2f8ebc-deb9-4004-b699-4d34743a6435",
+      "name": "Merge"
+    },
+    {
+      "parameters": {
+        "operation": "toJson",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.convertToFile",
+      "typeVersion": 1.1,
+      "position": [
+        1728,
+        656
+      ],
+      "id": "b71d78d4-391e-4522-8663-4713ed738f4d",
+      "name": "Convert to File"
+    },
+    {
+      "parameters": {
+        "operation": "write",
+        "fileName": "/files/flyer_replies.json",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.readWriteFile",
+      "typeVersion": 1.1,
+      "position": [
+        1952,
+        656
+      ],
+      "id": "acd0bf69-2d84-4496-943e-5959b802894e",
+      "name": "Read/Write Files from Disk1"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.emailReadImap",
+      "typeVersion": 2.1,
+      "position": [
+        -1088,
+        -16
+      ],
+      "id": "3777a5e0-477e-4f0f-accc-0d629970abc0",
+      "name": "Email Trigger (IMAP) sarah",
+      "credentials": {
+        "imap": {
+          "id": "FO8dbt5WwXKgfjMN",
+          "name": "IMAP account sarah"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.emailReadImap",
+      "typeVersion": 2.1,
+      "position": [
+        -1088,
+        368
+      ],
+      "id": "163c2d85-f047-4afa-a60a-973170343978",
+      "name": "Email Trigger (IMAP) brooke",
+      "credentials": {
+        "imap": {
+          "id": "ocVYRrSF8NXAPvPx",
+          "name": "IMAP account brooke"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.emailReadImap",
+      "typeVersion": 2.1,
+      "position": [
+        -1088,
+        -208
+      ],
+      "id": "df18fafc-68e5-46ba-9fed-8ddb8f67b523",
+      "name": "Email Trigger (IMAP) stacy",
+      "credentials": {
+        "imap": {
+          "id": "Wf20FmXoLQYKYle5",
+          "name": "IMAP account stacy"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.emailReadImap",
+      "typeVersion": 2.1,
+      "position": [
+        -1088,
+        752
+      ],
+      "id": "84cf4a0a-96fb-4d46-80cf-a247d0f025cf",
+      "name": "Email Trigger (IMAP) crystal",
+      "credentials": {
+        "imap": {
+          "id": "YShhf9NAjw6YlQmW",
+          "name": "IMAP account crystal"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.emailReadImap",
+      "typeVersion": 2.1,
+      "position": [
+        -1088,
+        1136
+      ],
+      "id": "b11b6182-de4c-4be0-8bc5-0c8114b6a904",
+      "name": "Email Trigger (IMAP) evelyn",
+      "credentials": {
+        "imap": {
+          "id": "Wp4xsuXfMAfHQBmw",
+          "name": "IMAP account evelyn"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.emailReadImap",
+      "typeVersion": 2.1,
+      "position": [
+        -1088,
+        1328
+      ],
+      "id": "bea2cb48-6b62-4bde-9009-bab1a646f096",
+      "name": "Email Trigger (IMAP) sidney",
+      "credentials": {
+        "imap": {
+          "id": "sbSGP2SBKOM52pRk",
+          "name": "IMAP account sidney"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.emailReadImap",
+      "typeVersion": 2.1,
+      "position": [
+        -1088,
+        560
+      ],
+      "id": "e416b7fc-0e03-4f3b-a6f7-f026bf0bd77b",
+      "name": "Email Trigger (IMAP) vanessa",
+      "credentials": {
+        "imap": {
+          "id": "yR1Caz1u1rg1vuSP",
+          "name": "IMAP account vanessa"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.emailReadImap",
+      "typeVersion": 2.1,
+      "position": [
+        -1088,
+        944
+      ],
+      "id": "b2329536-7ec1-459d-a9f0-3c98e7e88e6f",
+      "name": "Email Trigger (IMAP) yana",
+      "credentials": {
+        "imap": {
+          "id": "0ZaMv75iIINxXLmr",
+          "name": "IMAP account yana"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.emailReadImap",
+      "typeVersion": 2.1,
+      "position": [
+        -1088,
+        176
+      ],
+      "id": "1a7505a3-880c-41fb-8d8e-82406ff3b0cc",
+      "name": "Email Trigger (IMAP) john",
+      "credentials": {
+        "imap": {
+          "id": "sSZaLrcFmgGwb38N",
+          "name": "IMAP account john"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "inputText": "={{ $json.reply_content }}",
+        "options": {
+          "systemPromptTemplate": "You are an expert lead qualification assistant. Analyze the following email reply from a realtor regarding a marketing flyer.\n\nCategorize the reply into one of these: {categories}.\n\nInterested: Only if they say yes, ask for the flyer, provide an address, or ask for more details.\n\nNot Interested: If they say no, stop emailing, or are currently too busy.\n\nOut of Office: If the email is an automated vacation response."
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.sentimentAnalysis",
+      "typeVersion": 1.1,
+      "position": [
+        32,
+        380
+      ],
+      "id": "bec80fd4-b394-435a-a2eb-36f7dac5c9c8",
+      "name": "Sentiment Analysis"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "value": "claude-sonnet-4-6",
+          "mode": "list",
+          "cachedResultName": "Claude Sonnet 4.6"
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatAnthropic",
+      "typeVersion": 1.3,
+      "position": [
+        104,
+        636
+      ],
+      "id": "d5fb4ae3-35ac-4485-bc82-a32c8af211ef",
+      "name": "Anthropic Chat Model",
+      "credentials": {
+        "anthropicApi": {
+          "id": "EI8hZoEWkYk5Lhc7",
+          "name": "Anthropic account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "e92d60b2-e169-491f-a55d-7deefe6997bd",
+              "leftValue": "={{ $json.listing_id }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "exists",
+                "singleValue": true
+              }
+            },
+            {
+              "id": "7a8ee296-00a5-4079-9090-b062b6e80675",
+              "leftValue": "={{ $json.listing_id }}",
+              "rightValue": "not_found",
+              "operator": {
+                "type": "string",
+                "operation": "notEquals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        384,
+        848
+      ],
+      "id": "0e47bfe8-1fdb-43cb-8a3b-ce91f89f2a65",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://26a7m7lmfrjhnw3wia4dfcafay0cwgxy.lambda-url.us-east-1.on.aws/",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"agentEmail\": \"{{ $json.sender_email }}\",\n  \"tag\": \"OH FLYER - NEGATIVE {{ $now.format('yyyy-MM-dd') }}\"\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        384,
+        272
+      ],
+      "id": "eba77a17-a67c-4fa9-a668-9ccb3be46fcc",
+      "name": "Update Tag(OH FLYER - NEGATIVE) in GHL",
+      "retryOnFail": true,
+      "maxTries": 2
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "https://docs.google.com/spreadsheets/d/1SJeVr-hBie21OsLwNYY2pCUE1skS-vox7llfuP-3R4o/edit?gid=0#gid=0",
+          "mode": "url"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1SJeVr-hBie21OsLwNYY2pCUE1skS-vox7llfuP-3R4o/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {},
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "listing_id",
+              "displayName": "listing_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "reply_content",
+              "displayName": "reply_content",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "sender_email",
+              "displayName": "sender_email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "receiver_email",
+              "displayName": "receiver_email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "sender_full",
+              "displayName": "sender_full",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "receiver_full",
+              "displayName": "receiver_full",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "debug_id_found",
+              "displayName": "debug_id_found",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "sentimentAnalysis",
+              "displayName": "sentimentAnalysis",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "email_subject",
+              "displayName": "email_subject",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "clean_subject",
+              "displayName": "clean_subject",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "email_date",
+              "displayName": "email_date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        608,
+        1040
+      ],
+      "id": "c6750aca-b0f8-4648-a77b-a54713ccfea6",
+      "name": "Append row in sheet1",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "8hZazsNy4l5NVt6y",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "https://docs.google.com/spreadsheets/d/1SJeVr-hBie21OsLwNYY2pCUE1skS-vox7llfuP-3R4o/edit?gid=0#gid=0",
+          "mode": "url"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1SJeVr-hBie21OsLwNYY2pCUE1skS-vox7llfuP-3R4o/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {},
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "listing_id",
+              "displayName": "listing_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "reply_content",
+              "displayName": "reply_content",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "sender_email",
+              "displayName": "sender_email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "receiver_email",
+              "displayName": "receiver_email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "sender_full",
+              "displayName": "sender_full",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "receiver_full",
+              "displayName": "receiver_full",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "debug_id_found",
+              "displayName": "debug_id_found",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "sentimentAnalysis",
+              "displayName": "sentimentAnalysis",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        608,
+        848
+      ],
+      "id": "b47b80c9-2295-4f17-9cfa-2b527875f034",
+      "name": "Append response to sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "8hZazsNy4l5NVt6y",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "inbox@example.com, inbox@example.com",
+        "subject": "=\ud83d\udea8 New Flyer Request | Listing: {{ $('Set Node').item.json.listing_id }}",
+        "message": "=<!DOCTYPE html>\n<html>\n<head>\n    <meta charset=\"utf-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n    <title>New Flyer Request / Reply Received</title>\n    <style>\n        body { font-family: Arial, sans-serif; background-color: #f4f6f9; color: #333333; margin: 0; padding: 20px; }\n        .container { max-width: 600px; background: #ffffff; margin: 0 auto; border-radius: 8px; border: 1px solid #e1e4e8; overflow: hidden; box-shadow: 0 4px 6px rgba(0,0,0,0.05); }\n        .header { background-color: #1e3a8a; color: #ffffff; padding: 20px; text-align: center; }\n        .header h2 { margin: 0; font-size: 20px; font-weight: 600; }\n        .content { padding: 25px; }\n        .meta-table { width: 100%; border-collapse: collapse; margin-bottom: 20px; }\n        .meta-table td { padding: 10px; border-bottom: 1px solid #ededed; vertical-align: top; }\n        .label { font-weight: bold; color: #4b5563; width: 30%; font-size: 14px; }\n        .value { color: #1f2937; font-size: 14px; }\n        .badge { background-color: #3b82f6; color: white; padding: 3px 8px; border-radius: 4px; font-weight: bold; font-size: 12px; }\n        .reply-box { background-color: #f9fafb; border-left: 4px solid #1e3a8a; padding: 15px; margin-top: 10px; border-radius: 0 4px 4px 0; font-style: italic; white-space: pre-line; color: #374151; }\n        .footer { background-color: #f3f4f6; text-align: center; padding: 15px; font-size: 12px; color: #9ca3af; border-top: 1px solid #e5e7eb; }\n    </style>\n</head>\n<body>\n\n<div class=\"container\">\n    <!-- Header -->\n    <div class=\"header\">\n        <h2>\ud83d\udcc4 New Reply / Flyer Request Received</h2>\n    </div>\n\n    <!-- Content -->\n    <div class=\"content\">\n        <table class=\"meta-table\">\n            <tr>\n                <td class=\"label\">Listing ID:</td>\n                <td class=\"value\"><span class=\"badge\">{{ $('Set Node').item.json.listing_id }}</span></td>\n            </tr>\n            <tr>\n                <td class=\"label\">From:</td>\n                <td class=\"value\"><strong>{{$('Set Node').item.json.sender_full}}</strong><br><small style=\"color:#6b7280;\">{{$('Set Node').item.json.sender_email}}</small></td>\n            </tr>\n            <tr>\n                <td class=\"label\">To (Receiver):</td>\n                <td class=\"value\">{{ $('Set Node').item.json.receiver_full }}</td>\n            </tr>\n        </table>\n<h3 style=\"font-size: 16px; color: #1e3a8a; margin-bottom: 5px;\">Message Subject:</h3>\n<div>{{ $('Set Node').item.json.email_subject }} || {{ $('Set Node').item.json.email_date }}</div>\n        <h3 style=\"font-size: 16px; color: #1e3a8a; margin-bottom: 5px;\">Message Content:</h3>\n        <div class=\"reply-box\">\n{{ $('Set Node').item.json.reply_content }}\n        </div>\n    </div>\n\n    <!-- Footer -->\n    <div class=\"footer\">\n        This is an automated notification from your n8n workflow.\n    </div>\n</div>\n\n</body>\n</html>",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        2176,
+        656
+      ],
+      "id": "0fee017e-a6c5-4d45-b9af-fb490c74104b",
+      "name": "Notify reply",
+      "webhookId": "b23783da-7c23-478f-abb9-6f8bed451db1",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "PTQoSkcwHT2o5k1F",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "inbox@example.com, inbox@example.com",
+        "subject": "=\ud83d\udea8 New Flyer Request (From New Email) Listing ID Not Found",
+        "message": "=<!DOCTYPE html>\n<html>\n<head>\n    <meta charset=\"utf-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n    <title>New Flyer Request / Reply Received</title>\n    <style>\n        body { font-family: Arial, sans-serif; background-color: #f4f6f9; color: #333333; margin: 0; padding: 20px; }\n        .container { max-width: 600px; background: #ffffff; margin: 0 auto; border-radius: 8px; border: 1px solid #e1e4e8; overflow: hidden; box-shadow: 0 4px 6px rgba(0,0,0,0.05); }\n        .header { background-color: #1e3a8a; color: #ffffff; padding: 20px; text-align: center; }\n        .header h2 { margin: 0; font-size: 20px; font-weight: 600; }\n        .content { padding: 25px; }\n        .meta-table { width: 100%; border-collapse: collapse; margin-bottom: 20px; }\n        .meta-table td { padding: 10px; border-bottom: 1px solid #ededed; vertical-align: top; }\n        .label { font-weight: bold; color: #4b5563; width: 30%; font-size: 14px; }\n        .value { color: #1f2937; font-size: 14px; }\n        .badge { background-color: #3b82f6; color: white; padding: 3px 8px; border-radius: 4px; font-weight: bold; font-size: 12px; }\n        .reply-box { background-color: #f9fafb; border-left: 4px solid #1e3a8a; padding: 15px; margin-top: 10px; border-radius: 0 4px 4px 0; font-style: italic; white-space: pre-line; color: #374151; }\n        .footer { background-color: #f3f4f6; text-align: center; padding: 15px; font-size: 12px; color: #9ca3af; border-top: 1px solid #e5e7eb; }\n    </style>\n</head>\n<body>\n\n<div class=\"container\">\n    <!-- Header -->\n    <div class=\"header\">\n        <h2>\ud83d\udcc4 New Reply / Flyer Request Received</h2>\n    </div>\n\n    <!-- Content -->\n    <div class=\"content\">\n        <table class=\"meta-table\">\n            <tr>\n                <td class=\"label\">Listing ID:</td>\n                <td class=\"value\"><span class=\"badge\">{{ $('Extract Data from Email Content').item.json.listing_id }}</span></td>\n            </tr>\n            <tr>\n                <td class=\"label\">From:</td>\n                <td class=\"value\"><strong>{{ $('Extract Data from Email Content').item.json.sender_full }}</strong><br><small style=\"color:#6b7280;\">{{ $('Extract Data from Email Content').item.json.sender_email }}</small></td>\n            </tr>\n            <tr>\n                <td class=\"label\">To (Receiver):</td>\n                <td class=\"value\">{{ $('Extract Data from Email Content').item.json.receiver_email }}</td>\n            </tr>\n        </table>\n<h3 style=\"font-size: 16px; color: #1e3a8a; margin-bottom: 5px;\">Message Subject:</h3>\n        <div class=\"reply-box\">\n{{ $('Extract Data from Email Content').item.json.clean_subject }} ||\n{{ $('Extract Data from Email Content').item.json.email_date }}\n        </div>\n    </div>\n        <h3 style=\"font-size: 16px; color: #1e3a8a; margin-bottom: 5px;\">Message Content:</h3>\n        <div class=\"reply-box\">\n{{ $('Extract Data from Email Content').item.json.reply_content }}\n        </div>\n    </div>\n\n    <!-- Footer -->\n    <div class=\"footer\">\n        This is an automated notification from your n8n workflow.\n    </div>\n</div>\n\n</body>\n</html>",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        832,
+        1040
+      ],
+      "id": "574aadbd-0751-43d0-bfad-f703620a5832",
+      "name": "Notify reply1",
+      "webhookId": "b23783da-7c23-478f-abb9-6f8bed451db1",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "PTQoSkcwHT2o5k1F",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const item = $input.first().json;\n\nconst listingId    = item.listing_id    ?? '';\nconst receiverFull = item.receiver_full ?? '';\nconst senderFull   = item.sender_full   ?? '';\nconst senderEmail  = item.sender_email  ?? '';\nconst emailDate    = item.email_date    ?? '';\nconst emailSubject = item.email_subject ?? '';\nconst cleanSubject = item.clean_subject ?? '';\n\nconst rawMessage = item.reply_content ?? '';\nconst cleanMessage = rawMessage\n  .replace(/<[^>]*>/g, '')\n  .replace(/&nbsp;/g, ' ')\n  .replace(/&amp;/g, '&')\n  .replace(/&quot;/g, '\"')\n  .replace(/&lt;/g, '<')\n  .replace(/&gt;/g, '>')\n  .replace(/\\r\\n/g, '\\n')\n  .replace(/\\s+/g, ' ')\n  .trim();\n\nconst payload = {\n  text: `\ud83d\udd34 Negative Reply | Listing: ${listingId}`,\n  blocks: [\n    {\n      type: \"header\",\n      text: { type: \"plain_text\", text: \"\ud83d\udd34 Negative Reply Received\" }\n    },\n    {\n      type: \"section\",\n      fields: [\n        { type: \"mrkdwn\", text: `*Listing ID*\\n\\`${listingId}\\`` },\n        { type: \"mrkdwn\", text: `*Sentiment*\\n\ud83d\udd34 Negative` },\n        { type: \"mrkdwn\", text: `*From*\\n${senderFull}` },\n        { type: \"mrkdwn\", text: `*Received by*\\n${receiverFull}` },\n        { type: \"mrkdwn\", text: `*Date*\\n${emailDate}` }\n      ]\n    },\n    {\n      type: \"section\",\n      text: { type: \"mrkdwn\", text: `*Subject*\\n${cleanSubject}` }\n    },\n    { type: \"divider\" },\n    {\n      type: \"section\",\n      text: { type: \"mrkdwn\", text: `*Message*\\n${cleanMessage}` }\n    },\n    {\n      type: \"context\",\n      elements: [{ type: \"mrkdwn\", text: \"Sent automatically via n8n \u00b7 Flyer Request Alert \u00b7 Negative Reply\" }]\n    }\n  ]\n};\n\nreturn [{ json: { slack_payload: JSON.stringify(payload) } }];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        384,
+        80
+      ],
+      "id": "5d04948f-f9e7-4ecd-8ccd-95d105a92979",
+      "name": "Build Payload for -ve Reply"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://hooks.slack.com/services/REDACTED",
+        "sendBody": true,
+        "contentType": "raw",
+        "rawContentType": "application/json",
+        "body": "={{ $json.slack_payload }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        608,
+        80
+      ],
+      "id": "bf72976b-68f8-4135-85e3-32337a80b750",
+      "name": "Send -ve Reply Notification"
+    },
+    {
+      "parameters": {
+        "jsCode": "const listingId = $json.listing_id ?? '';\nconst receiverFull = $json.receiver_full ?? '';\nconst senderFull = $json.sender_full ?? '';\nconst emailDate = $json.email_date ?? '';\nconst emailSubject = $json.email_subject ?? '';\n\nconst rawMessage = $json.reply_content ?? '';\nconst cleanMessage = rawMessage\n  .replace(/<[^>]*>/g, '')\n  .replace(/&nbsp;/g, ' ')\n  .replace(/&amp;/g, '&')\n  .replace(/&quot;/g, '\"')\n  .replace(/&lt;/g, '<')\n  .replace(/&gt;/g, '>')\n  .replace(/\\s+/g, ' ')\n  .trim();\n\nconst payload = {\n  text: `\ud83d\udcc4 New flyer request | Listing: ${listingId}`,\n  blocks: [\n    {\n      type: \"header\",\n      text: { type: \"plain_text\", text: \"\ud83d\udcc4 New Reply / Flyer Request Received\" }\n    },\n    {\n      type: \"section\",\n      fields: [\n        { type: \"mrkdwn\", text: `*Listing ID*\\n\\`${listingId}\\`` },\n        { type: \"mrkdwn\", text: `*Received by*\\n${receiverFull}` },\n        { type: \"mrkdwn\", text: `*From*\\n${senderFull}` },\n        { type: \"mrkdwn\", text: `*Date*\\n${emailDate}` }\n      ]\n    },\n    {\n      type: \"section\",\n      text: { type: \"mrkdwn\", text: `*Subject*\\n${emailSubject}` }\n    },\n    { type: \"divider\" },\n    {\n      type: \"section\",\n      text: { type: \"mrkdwn\", text: `*Message*\\n${cleanMessage}` }\n    },\n    {\n      type: \"context\",\n      elements: [{ type: \"mrkdwn\", text: \"Sent automatically via n8n \u00b7 Flyer Request Alert\" }]\n    }\n  ]\n};\n\nreturn [{ json: { slack_payload: JSON.stringify(payload) } }];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        384,
+        464
+      ],
+      "id": "45985776-f189-49cd-94cd-3cb56538be90",
+      "name": "Build Payload for +ve Reply"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://hooks.slack.com/services/REDACTED",
+        "sendBody": true,
+        "contentType": "raw",
+        "rawContentType": "application/json",
+        "body": "={{ $json.slack_payload }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        608,
+        464
+      ],
+      "id": "cc143dab-29d4-409d-ac34-9c529e8a9a9d",
+      "name": "Send Slack Notification for +ve Reply"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "973fea35-4d1b-4be8-b480-e168a34c93e6",
+              "leftValue": "={{ $json.is_stellar }}",
+              "rightValue": false,
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        -640,
+        560
+      ],
+      "id": "d08924bd-5e1e-43a6-beb6-4f747f44deff",
+      "name": "If1"
+    },
+    {
+      "parameters": {
+        "workflowId": {
+          "__rl": true,
+          "value": "oAWVHP7qe36389f0",
+          "mode": "list",
+          "cachedResultUrl": "/workflow/oAWVHP7qe36389f0",
+          "cachedResultName": "Florida Reply Tracker"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {},
+          "matchingColumns": [],
+          "schema": [],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": true
+        },
+        "mode": "each",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.3,
+      "position": [
+        -416,
+        464
+      ],
+      "id": "b6229def-e66b-4e4b-97b0-a2b681cf92c5",
+      "name": "Execute Florida Reply Tracker Workflow"
+    },
+    {
+      "parameters": {
+        "workflowId": {
+          "__rl": true,
+          "value": "MFrJUccQzsMJmTCP",
+          "mode": "list",
+          "cachedResultUrl": "/workflow/MFrJUccQzsMJmTCP",
+          "cachedResultName": "California Update Follow-up Record"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {},
+          "matchingColumns": [],
+          "schema": [],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": true
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.3,
+      "position": [
+        384,
+        656
+      ],
+      "id": "f71d1cdc-2215-4d81-843a-4b97408ad535",
+      "name": "update follow record"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "d15ef9f8-bf68-4475-bfe3-803686b87f1e",
+              "leftValue": "={{ $json.is_mls_beaches }}",
+              "rightValue": false,
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        -416,
+        656
+      ],
+      "id": "601026a9-e19a-45a4-a0ea-1d06d321b460",
+      "name": "If MLS-Beaches"
+    },
+    {
+      "parameters": {
+        "workflowId": {
+          "__rl": true,
+          "value": "qwTdqOjRTvrjwxpP",
+          "mode": "list",
+          "cachedResultUrl": "/workflow/qwTdqOjRTvrjwxpP",
+          "cachedResultName": "MLS-Beaches Reply Tracker"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {},
+          "matchingColumns": [],
+          "schema": [],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": true
+        },
+        "mode": "each",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.3,
+      "position": [
+        -192,
+        560
+      ],
+      "id": "a0749cba-4c2a-4239-8ac3-30c31715501b",
+      "name": "Execute MLS-Beaches Reply Tracker Workflow"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "1d65c464-aed9-41b9-b1a3-4e7adebe8ab7",
+              "leftValue": "={{ $json.is_miami }}",
+              "rightValue": false,
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        -192,
+        752
+      ],
+      "id": "5e802fad-2980-4bb9-bbf2-5d4151147db8",
+      "name": "If Miami"
+    },
+    {
+      "parameters": {
+        "workflowId": {
+          "__rl": true,
+          "value": "IbjS5m3ClyxIt2r9",
+          "mode": "list",
+          "cachedResultUrl": "/workflow/IbjS5m3ClyxIt2r9",
+          "cachedResultName": "Miami Reply Tracker"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {},
+          "matchingColumns": [],
+          "schema": [],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": true
+        },
+        "mode": "each",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.3,
+      "position": [
+        96,
+        908
+      ],
+      "id": "3b7346e7-334c-49ee-9a2f-816430ea7a1b",
+      "name": "Execute Miami Reply Tracker Workflow"
+    }
+  ],
+  "connections": {
+    "Extract Data from Email Content": {
+      "main": [
+        [
+          {
+            "node": "If1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set Node": {
+      "main": [
+        [
+          {
+            "node": "Edit Me: Email Data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Me: Email Data": {
+      "main": [
+        [
+          {
+            "node": "Read/Write Files from Disk",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read/Write Files from Disk": {
+      "main": [
+        [
+          {
+            "node": "Extract from File",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extract from File": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge": {
+      "main": [
+        [
+          {
+            "node": "Convert to File",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Convert to File": {
+      "main": [
+        [
+          {
+            "node": "Read/Write Files from Disk1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Email Trigger (IMAP) sarah": {
+      "main": [
+        [
+          {
+            "node": "Extract Data from Email Content",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Email Trigger (IMAP) brooke": {
+      "main": [
+        [
+          {
+            "node": "Extract Data from Email Content",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Email Trigger (IMAP) stacy": {
+      "main": [
+        [
+          {
+            "node": "Extract Data from Email Content",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Email Trigger (IMAP) crystal": {
+      "main": [
+        [
+          {
+            "node": "Extract Data from Email Content",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Email Trigger (IMAP) evelyn": {
+      "main": [
+        [
+          {
+            "node": "Extract Data from Email Content",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Email Trigger (IMAP) sidney": {
+      "main": [
+        [
+          {
+            "node": "Extract Data from Email Content",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Email Trigger (IMAP) vanessa": {
+      "main": [
+        [
+          {
+            "node": "Extract Data from Email Content",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Email Trigger (IMAP) yana": {
+      "main": [
+        [
+          {
+            "node": "Extract Data from Email Content",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Email Trigger (IMAP) john": {
+      "main": [
+        [
+          {
+            "node": "Extract Data from Email Content",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Anthropic Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Sentiment Analysis",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Sentiment Analysis": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Build Payload for +ve Reply",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "update follow record",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Build Payload for +ve Reply",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "update follow record",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Update Tag(OH FLYER - NEGATIVE) in GHL",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Build Payload for -ve Reply",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "update follow record",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Set Node",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Append response to sheet",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Append row in sheet1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read/Write Files from Disk1": {
+      "main": [
+        [
+          {
+            "node": "Notify reply",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append row in sheet1": {
+      "main": [
+        [
+          {
+            "node": "Notify reply1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Notify reply1": {
+      "main": [
+        [
+          {
+            "node": "Stop and Error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build Payload for -ve Reply": {
+      "main": [
+        [
+          {
+            "node": "Send -ve Reply Notification",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build Payload for +ve Reply": {
+      "main": [
+        [
+          {
+            "node": "Send Slack Notification for +ve Reply",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If1": {
+      "main": [
+        [
+          {
+            "node": "Execute Florida Reply Tracker Workflow",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "If MLS-Beaches",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If MLS-Beaches": {
+      "main": [
+        [
+          {
+            "node": "Execute MLS-Beaches Reply Tracker Workflow",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "If Miami",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If Miami": {
+      "main": [
+        [
+          {
+            "node": "Execute Miami Reply Tracker Workflow",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Sentiment Analysis",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "active": true
+}

@@ -1,0 +1,286 @@
+{
+  "name": "manual flyers 1",
+  "nodes": [
+    {
+      "parameters": {
+        "formTitle": "Add Manual Flyer Reply",
+        "formDescription": "Enter the email reply for a California listing. Submitting adds or updates that listing in flyer_replies.json. Use the email date exactly as it appears on the message, for example Tue, 29 Sep 2026 09:24:00 -0700.",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Listing ID",
+              "fieldName": "listing_id",
+              "placeholder": "41150923",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Reply content",
+              "fieldType": "textarea",
+              "fieldName": "reply_content",
+              "placeholder": "Sure Yana! Build and they will come!",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Sender email",
+              "fieldType": "email",
+              "fieldName": "sender_email",
+              "placeholder": "inbox@example.com",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Receiver email",
+              "fieldType": "email",
+              "fieldName": "receiver_email",
+              "placeholder": "inbox@example.com",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Sender full",
+              "fieldName": "sender_full",
+              "placeholder": "Dan Thomas <inbox@example.com>",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Receiver full",
+              "fieldName": "receiver_full",
+              "placeholder": "inbox@example.com",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Email subject",
+              "fieldName": "email_subject",
+              "placeholder": "Re: Dam, quick one on 4708 San Pablo Dam Rd, El Sobrante, CA 94803 | 41150923",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Email date",
+              "fieldName": "email_date",
+              "placeholder": "fri, 6 Nov 2026 11:24:00 -0700",
+              "requiredField": true
+            }
+          ]
+        },
+        "responseMode": "lastNode",
+        "options": {
+          "appendAttribution": false,
+          "buttonLabel": "Save to JSON",
+          "path": "manual-flyer-california",
+          "respondWithOptions": {
+            "values": {
+              "formSubmittedText": "Saved. This reply was written to flyer_replies.json."
+            }
+          }
+        }
+      },
+      "id": "c79514e7-1604-47ba-a9e7-d420a039afff",
+      "name": "Manual Flyer Form",
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.5,
+      "position": [
+        -480,
+        -128
+      ],
+      "webhookId": "7b2d0011-2df2-44e3-b317-76f956dcd33e"
+    },
+    {
+      "parameters": {
+        "keepOnlySet": true,
+        "values": {
+          "string": [
+            {
+              "name": "listing_id",
+              "value": "={{ $json.listing_id }}"
+            },
+            {
+              "name": "reply_content",
+              "value": "={{ $json.reply_content }}"
+            },
+            {
+              "name": "sender_email",
+              "value": "={{ $json.sender_email }}"
+            },
+            {
+              "name": "receiver_email",
+              "value": "={{ $json.receiver_email }}"
+            },
+            {
+              "name": "sender_full",
+              "value": "={{ $json.sender_full }}"
+            },
+            {
+              "name": "receiver_full",
+              "value": "={{ $json.receiver_full }}"
+            },
+            {
+              "name": "email_subject",
+              "value": "={{ $json.email_subject }}"
+            },
+            {
+              "name": "email_date",
+              "value": "={{ $json.email_date }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "75bcb3eb-3657-4b22-a3f8-777b8651171c",
+      "name": "Format Email JSON",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 2,
+      "position": [
+        -256,
+        -128
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "fromJson",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.extractFromFile",
+      "typeVersion": 1.1,
+      "position": [
+        192,
+        -128
+      ],
+      "id": "07fdbea1-01ed-4dd7-97b1-109b20827855",
+      "name": "Extract from File",
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "fileSelector": "/files/flyer_replies.json",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.readWriteFile",
+      "typeVersion": 1.1,
+      "position": [
+        -32,
+        -128
+      ],
+      "id": "01652c32-206c-4a94-85b8-c7c209b85d4f",
+      "name": "Read/Write Files from Disk",
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "jsCode": "// 1. Get the new reply data\nconst newReply = $node[\"Format Email JSON\"].json;\n\n// 2. Extract existing items using the Regex (to keep it clean)\nconst fileInput = $items(\"Extract from File\");\nlet existingItems = [];\n\nif (fileInput.length > 0) {\n  const rawString = JSON.stringify(fileInput[0].json);\n  const regex = /{[^{}]*\"listing_id\"[^{}]*}/g;\n  const matches = rawString.match(regex);\n  if (matches) {\n    existingItems = matches.map(m => JSON.parse(m));\n  }\n}\n\n// 3. Filter and Merge\nexistingItems = existingItems.filter(item => item && item.listing_id);\nconst index = existingItems.findIndex(item => item.listing_id === newReply.listing_id);\n\nif (index > -1) {\n  existingItems[index] = newReply;\n} else {\n  existingItems.push(newReply);\n}\n\n// 4. THE SIMPLIFIER: Return as individual n8n items\n// This removes the { \"data\": [...] } wrapper entirely for the UI\nreturn existingItems.map(item => {\n  return { json: item };\n});"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        416,
+        -128
+      ],
+      "id": "f45aeb96-702e-4ba4-81e4-c1c5e9f31d90",
+      "name": "Merge"
+    },
+    {
+      "parameters": {
+        "operation": "toJson",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.convertToFile",
+      "typeVersion": 1.1,
+      "position": [
+        640,
+        -128
+      ],
+      "id": "25e5a10a-c76c-47c5-a579-74f4da64c20b",
+      "name": "Convert to File"
+    },
+    {
+      "parameters": {
+        "operation": "write",
+        "fileName": "/files/flyer_replies.json",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.readWriteFile",
+      "typeVersion": 1.1,
+      "position": [
+        864,
+        -128
+      ],
+      "id": "90871094-325a-4a5c-9d74-be914f1536e2",
+      "name": "Read/Write Files from Disk1"
+    }
+  ],
+  "connections": {
+    "Extract from File": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read/Write Files from Disk": {
+      "main": [
+        [
+          {
+            "node": "Extract from File",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge": {
+      "main": [
+        [
+          {
+            "node": "Convert to File",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Convert to File": {
+      "main": [
+        [
+          {
+            "node": "Read/Write Files from Disk1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read/Write Files from Disk1": {
+      "main": [
+        []
+      ]
+    },
+    "Manual Flyer Form": {
+      "main": [
+        [
+          {
+            "node": "Format Email JSON",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Format Email JSON": {
+      "main": [
+        [
+          {
+            "node": "Read/Write Files from Disk",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "active": true
+}

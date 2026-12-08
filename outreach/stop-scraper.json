@@ -1,0 +1,159 @@
+{
+  "name": "stop scraper",
+  "nodes": [
+    {
+      "parameters": {
+        "url": "http://0.0.0.0/scraper/kill",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "x-api-key",
+              "value": "Nkr9f#]N]\\_JjlQkZ!@#EWQA"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        -560,
+        32
+      ],
+      "id": "ff4cc088-4392-4af4-9c8c-bc8888e68321",
+      "name": "HTTP Request"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -800,
+        32
+      ],
+      "id": "a6e783e0-6394-43a8-a6da-0d064edf7cc2",
+      "name": "When clicking \u2018Execute workflow\u2019"
+    },
+    {
+      "parameters": {
+        "sendTo": "inbox@example.com, inbox@example.com",
+        "subject": "Scraper Stopped Successfully",
+        "message": "=<!DOCTYPE html>\n<html>\n<body style=\"font-family: sans-serif; line-height: 1.5; color: #333; margin: 0; padding: 0;\">\n    <div style=\"max-width: 600px; margin: 20px auto; padding: 20px; border: 1px solid #eeeeee; border-radius: 8px;\">\n        \n        <h2 style=\"color: #d32f2f; margin-top: 0;\">Scraper Stopped</h2>\n        \n        <p>Hi there,</p>\n        \n        <p>This email confirms that your requested action was successful: <strong>the running scraper has been stopped.</strong></p>\n        \n        <p>No further data will be collected, and all active processes for this specific execution have been terminated.</p>\n        \n        <div style=\"background-color: #f9f9f9; padding: 15px; border-radius: 5px; margin: 20px 0; border-left: 4px solid #d32f2f;\">\n            <strong>Status:</strong> Process Killed Successfully\n        </div>\n\n        <p>If this was done by mistake or you need to start a new run, you can do so at any time from your account dashboard.</p>\n        \n        <p style=\"margin-top: 30px;\">\n            Best regards,<br>\n            <strong>The Support Team</strong>\n        </p>\n        \n        <hr style=\"border: 0; border-top: 1px solid #eeeeee; margin: 20px 0;\">\n        \n        <p style=\"font-size: 12px; color: #888888; text-align: center;\">\n            This is an automated notification regarding your account activity.\n        </p>\n    </div>\n</body>\n</html>",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        0,
+        0
+      ],
+      "id": "51b101f5-506d-4f66-ace8-bff0cd7a1af3",
+      "name": "Send a message",
+      "webhookId": "a37604b3-eea4-4dd0-9c54-2e5dbec135ab",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "PTQoSkcwHT2o5k1F",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "b86bad40-5e10-410a-baa9-eb0857fdf0d3",
+              "leftValue": "={{ $json.killed[0].job_id }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "exists",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        -288,
+        64
+      ],
+      "id": "56317c46-4e96-4638-b6ee-bd43ecea2702",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://hooks.slack.com/services/REDACTED",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\n  \"text\": \"\ud83d\uded1 Scraper Stopped Successfully\",\n  \"blocks\": [\n    {\n      \"type\": \"header\",\n      \"text\": {\n        \"type\": \"plain_text\",\n        \"text\": \"\ud83d\uded1 Scraper Stopped Successfully\"\n      }\n    },\n    {\n      \"type\": \"section\",\n      \"text\": {\n        \"type\": \"mrkdwn\",\n        \"text\": \"Your requested action was successful: *the running scraper has been stopped.*\\n\\nNo further data will be collected, and all active processes for this execution have been terminated.\"\n      }\n    },\n    {\n      \"type\": \"section\",\n      \"text\": {\n        \"type\": \"mrkdwn\",\n        \"text\": \"*Status:* \u2705 Process Killed Successfully\"\n      }\n    },\n    {\n      \"type\": \"section\",\n      \"text\": {\n        \"type\": \"mrkdwn\",\n        \"text\": \"If this was done by mistake or you need to start a new run, you can do so at any time from your account dashboard.\"\n      }\n    },\n    {\n      \"type\": \"context\",\n      \"elements\": [\n        {\n          \"type\": \"mrkdwn\",\n          \"text\": \"Automated notification \u00b7 n8n \u00b7 Scraper Process Management\"\n        }\n      ]\n    }\n  ]\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        -80,
+        -160
+      ],
+      "id": "72d77811-b428-425d-a5f4-20b6b6bd9fa9",
+      "name": "Send Slack Notification"
+    }
+  ],
+  "connections": {
+    "When clicking \u2018Execute workflow\u2019": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Send Slack Notification",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "active": true
+}

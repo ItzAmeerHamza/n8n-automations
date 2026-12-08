@@ -1,0 +1,270 @@
+{
+  "name": "weekly flyers 2",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -1136,
+        -64
+      ],
+      "id": "6439bc80-71e5-4070-8454-da0d276d30ef",
+      "name": "When clicking \u2018Execute workflow\u2019"
+    },
+    {
+      "parameters": {
+        "operation": "fromJson",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.extractFromFile",
+      "typeVersion": 1.1,
+      "position": [
+        -688,
+        -64
+      ],
+      "id": "677a2668-4fad-4c28-a0d5-4bc073f8d094",
+      "name": "Extract from File"
+    },
+    {
+      "parameters": {
+        "fileSelector": "=/files/florida_flyer_replies.json",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.readWriteFile",
+      "typeVersion": 1.1,
+      "position": [
+        -912,
+        -64
+      ],
+      "id": "0acbaec9-5657-41a4-94a4-1015fd1813b3",
+      "name": "Read/Write Files from Disk"
+    },
+    {
+      "parameters": {
+        "jsCode": "// 1. Get the data from the previous node\nconst input = $input.first().json;\n\n// 2. Access the array inside the \"data\" property\nconst listings = input.data || [];\n\n// 3. Filter and Map in one go\nconst formattedList = listings\n  .filter(item => {\n    // Only keep items where the ID is NOT \"snot_found\" and NOT \"not_found\"\n    const id = String(item.listing_id).toLowerCase();\n    return id !== \"snot_found\" && id !== \"not_found\";\n  })\n  .map(item => {\n    // Create the clean object structure\n    return {\n      id: item.listing_id,\n      receiver_email: item.receiver_email\n    };\n  });\n\n// 4. Return the final object\nreturn {\n  listing_ids: formattedList\n};"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -464,
+        -64
+      ],
+      "id": "5b8b407d-01c1-464f-9fb9-01628498ab28",
+      "name": "Code in JavaScript"
+    },
+    {
+      "parameters": {
+        "operation": "write",
+        "fileName": "/files/florida_flyer_replies.json",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.readWriteFile",
+      "typeVersion": 1.1,
+      "position": [
+        880,
+        -64
+      ],
+      "id": "711544f8-fe36-4690-8541-397a40802909",
+      "name": "Read/Write Files from Disk1"
+    },
+    {
+      "parameters": {
+        "jsCode": "return { data: [] };"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        432,
+        -64
+      ],
+      "id": "71004901-9a51-4df1-89eb-6ff7f0ca0c52",
+      "name": "Code in JavaScript1"
+    },
+    {
+      "parameters": {
+        "operation": "toJson",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.convertToFile",
+      "typeVersion": 1.1,
+      "position": [
+        656,
+        -64
+      ],
+      "id": "c424c5c4-c317-4349-b252-ce17c576eb3a",
+      "name": "Convert to File"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://0.0.0.0/stellar-scraper/full/start",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "x-api-key",
+              "value": "Nkr9f#]N]\\_JjlQkZ!@#EWQA"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"listing_ids\": {{ JSON.stringify($json.listing_ids) }}\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        -240,
+        -64
+      ],
+      "id": "b9ce7abb-fb04-4982-ac80-cced9e91170b",
+      "name": "Generate Browserless URL"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://hooks.slack.com/services/REDACTED",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"text\": \"\u26a0\ufe0f Action Required: Full Listing Scraper Login \u2014 Job {{ $json.job_id }}\",\n  \"blocks\": [\n    {\n      \"type\": \"header\",\n      \"text\": {\n        \"type\": \"plain_text\",\n        \"text\": \"\u26a0\ufe0f Action Required: Full Listing Scraper Login for Florida Flyers\"\n      }\n    },\n    {\n      \"type\": \"section\",\n      \"text\": {\n        \"type\": \"mrkdwn\",\n        \"text\": \"Your scraping job for Florida is ready for manual authentication. Please complete the steps below to start data collection.\"\n      }\n    },\n    {\n      \"type\": \"section\",\n      \"fields\": [\n        {\n          \"type\": \"mrkdwn\",\n          \"text\": \"*Job ID*\\n`{{ $json.job_id }}`\"\n        },\n        {\n          \"type\": \"mrkdwn\",\n          \"text\": \"*Link Expires*\\nIn 10 minutes\"\n        }\n      ]\n    },\n    {\n      \"type\": \"section\",\n      \"text\": {\n        \"type\": \"mrkdwn\",\n        \"text\": \"*Steps:*\\n1. Click the button below to open the secure browser session\\n2. Log in to the portal as requested\\n3. Close the tab and let the bot take over\"\n      }\n    },\n    {\n      \"type\": \"actions\",\n      \"elements\": [\n        {\n          \"type\": \"button\",\n          \"text\": {\n            \"type\": \"plain_text\",\n            \"text\": \"Open Scraper Session\"\n          },\n          \"url\": \"{{ $json.live_url }}\",\n          \"style\": \"primary\"\n        }\n      ]\n    },\n    {\n      \"type\": \"context\",\n      \"elements\": [\n        {\n          \"type\": \"mrkdwn\",\n          \"text\": \"\u23f1\ufe0f The scraper will take over automatically once you close the tab \u00b7 Link expires in 10 minutes\"\n        }\n      ]\n    },\n    {\n      \"type\": \"context\",\n      \"elements\": [\n        {\n          \"type\": \"mrkdwn\",\n          \"text\": \"Sent automatically via n8n \u00b7 MLS Full Listing Scraper Authentication\"\n        }\n      ]\n    }\n  ]\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        -16,
+        -64
+      ],
+      "id": "f05bdf66-27c1-41a7-a6d6-6a7e3c77c1f7",
+      "name": "Send Slack Notification"
+    },
+    {
+      "parameters": {
+        "amount": 10,
+        "unit": "minutes"
+      },
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        208,
+        -64
+      ],
+      "id": "f2cd16ec-50fe-4595-9424-f5accb51a621",
+      "name": "Wait",
+      "webhookId": "73c6091b-791b-44c8-9420-5ab268c6a784"
+    }
+  ],
+  "connections": {
+    "When clicking \u2018Execute workflow\u2019": {
+      "main": [
+        [
+          {
+            "node": "Read/Write Files from Disk",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extract from File": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read/Write Files from Disk": {
+      "main": [
+        [
+          {
+            "node": "Extract from File",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript": {
+      "main": [
+        [
+          {
+            "node": "Generate Browserless URL",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript1": {
+      "main": [
+        [
+          {
+            "node": "Convert to File",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Convert to File": {
+      "main": [
+        [
+          {
+            "node": "Read/Write Files from Disk1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Generate Browserless URL": {
+      "main": [
+        [
+          {
+            "node": "Send Slack Notification",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send Slack Notification": {
+      "main": [
+        [
+          {
+            "node": "Wait",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read/Write Files from Disk1": {
+      "main": [
+        []
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "active": true
+}
